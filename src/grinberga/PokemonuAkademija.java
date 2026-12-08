@@ -5,24 +5,24 @@ import java.util.ArrayList;
 import javax.swing.*;
 
 public class PokemonuAkademija {
+	//Dažādu gifu iestatīšana - citas klases tiem arī var piekļūt
+	public static ImageIcon wp = Metodes.iestatitBildi("wavingPikachu.gif");
+	public static ImageIcon cp = Metodes.iestatitBildi("confusedPikachu.gif");
+	public static ImageIcon sp = Metodes.iestatitBildi("sadPikachu.gif");
+	public static ImageIcon hp = Metodes.iestatitBildi("happyPokemon.gif");
+	public static ImageIcon cryp = Metodes.iestatitBildi("cryingPokemon.gif");
 
 	public static void main(String[] args) {
-		//Dažādu gifu iestatīšana
-		ImageIcon wp = Metodes.iestatitBildi("wavingPikachu.gif");
-		ImageIcon cp = Metodes.iestatitBildi("confusedPikachu.gif");
-		ImageIcon sp = Metodes.iestatitBildi("sadPikachu.gif");
-		ImageIcon hp = Metodes.iestatitBildi("happyPokemon.gif");
-		
 		String[] lietotaji = {"Treneris", "Direktors", "Atcelt"};
 		int l;
 		boolean atrasts = false, a = false;;
 		String p, lvards, fNos = "treneri.ser";
-		ArrayList<Treneris> tereneruSaraksts = new ArrayList<Treneris>();
+		ArrayList<Treneris> treneruSaraksts = new ArrayList<Treneris>();
 		File file = new File(fNos);
 		
 		// Deserializācija
 		if(file.length() != 0) 
-			tereneruSaraksts = Serializacija.Deserializet(fNos);
+			treneruSaraksts = Serializacija.Deserializet(fNos);
 		
 		JOptionPane.showMessageDialog(null, "Laipni lūgti Pokemonu akadēmijā!", 
 				"Pokemonu akadēmija", JOptionPane.INFORMATION_MESSAGE, wp);
@@ -46,7 +46,7 @@ public class PokemonuAkademija {
 						p = s.substring(0, s.indexOf("#"));
 						lvards = s.substring(s.indexOf("#")+1, s.length());
 							    
-						for(int i=0; i<tereneruSaraksts.size(); i++) {
+						for(int i=0; i<treneruSaraksts.size(); i++) {
 //							if(tereneruSaraksts.get(i).getUsername().equals(lvards) && 
 //									tereneruSaraksts.get(i).getPassword().equals(p)) {
 //								t = tereneruSaraksts.get(i);
@@ -96,10 +96,10 @@ public class PokemonuAkademija {
 						break;
 					}
 						    
-				} while(!lvards.equals("admin") || !p.equals("admin123"));
-				if(a == false) {
-					//Direktors.direktoraPanelis(userList);
-				}
+				} while(!lvards.equals("esesmudirektors") || !p.equals("qwerty"));
+				if(a == false) 
+					Direktors.direktoraPanelis(treneruSaraksts, fNos);
+				
 			}
 		} while(l != -1 || l != 2);
 		

@@ -5,37 +5,37 @@ import java.util.ArrayList;
 import javax.swing.JOptionPane;
 
 public class Serializacija {
-	static void Serializet(Treneris[] studentuMas, String fNosaukums) {
+	static void Serializet(ArrayList<Treneris> treneruSaraksts, String fNos) {
 		try {
-			FileOutputStream fos = new FileOutputStream(fNosaukums);
+			FileOutputStream fos = new FileOutputStream(fNos);
 			ObjectOutputStream oos = new ObjectOutputStream(fos);
-			oos.writeObject(studentuMas);
+			oos.writeObject(treneruSaraksts);
 			oos.close();
 		} catch(FileNotFoundException e) {
-			JOptionPane.showMessageDialog(null, "Netika atrasts fails!", 
-					"Kļūda", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null, "Fails ir pazudis!", 
+					"Pokemonu akadēmija - kļūda", JOptionPane.ERROR_MESSAGE, PokemonuAkademija.cryp);
 		} catch (IOException io) {
 			JOptionPane.showMessageDialog(null, "Kļūda serializējot datus!\n"+io, 
-					"Kļūda", JOptionPane.ERROR_MESSAGE);
+					"Pokemonu akadēmija - kļūda", JOptionPane.ERROR_MESSAGE, PokemonuAkademija.cryp);
 		}
 	}
 	
 	@SuppressWarnings("unchecked")
 	static ArrayList<Treneris> Deserializet(String fNos) {
-		ArrayList<Treneris> userList = new ArrayList<Treneris>();
+		ArrayList<Treneris> treneruSaraksts = new ArrayList<Treneris>();
 		try {
 			FileInputStream fis = new FileInputStream(fNos);
 			ObjectInputStream ois = new ObjectInputStream(fis);
-			userList = (ArrayList<Treneris>) ois.readObject();
+			treneruSaraksts = (ArrayList<Treneris>) ois.readObject();
 			ois.close();
 		} catch(IOException io) {
 			JOptionPane.showMessageDialog(null, "Kļūda nolasot datus!", 
-					"Kļūda", JOptionPane.ERROR_MESSAGE);
+					"Pokemonu akadēmija - kļūda", JOptionPane.ERROR_MESSAGE, PokemonuAkademija.cryp);
 		} catch(ClassNotFoundException c) {
-			JOptionPane.showMessageDialog(null, "Netika atrasta klase!", 
-					"Kļūda", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null, "Klase ir pazudusi!", 
+					"Pokemonu akadēmija - kļūda", JOptionPane.ERROR_MESSAGE, PokemonuAkademija.cryp);
 		}
 		
-		return userList;
+		return treneruSaraksts;
 	}
 }
