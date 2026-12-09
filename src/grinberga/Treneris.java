@@ -1,6 +1,7 @@
 package grinberga;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 
 public class Treneris implements Serializable  {
 	private static final long serialVersionUID = 3744758414438349093L;
@@ -8,6 +9,7 @@ public class Treneris implements Serializable  {
 	//Atribūti
 	private String lietotajvards, parole, vards, uzvards;
 	private int id;
+	private ArrayList<Pokemons> pokemoni;
 
 	
 	public Treneris() {}
@@ -33,6 +35,10 @@ public class Treneris implements Serializable  {
 		return id;
 	}
 	
+	public ArrayList<Pokemons> getPokemoni() {
+		return pokemoni;
+	}
+	
 	//Set metodes
 	public void setVards(String vards) {
 		this.vards = vards;
@@ -52,6 +58,10 @@ public class Treneris implements Serializable  {
 	
 	public void setId(int id) {
 		this.id = id;
+	}
+	
+	public void setPokemoni(ArrayList<Pokemons> pokemoni) {
+		this.pokemoni = new ArrayList<Pokemons>();
 	}
 	
 }

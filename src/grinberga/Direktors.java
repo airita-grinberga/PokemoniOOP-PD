@@ -1,22 +1,43 @@
 package grinberga;
 
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.GridLayout;
 import java.util.ArrayList;
-import javax.swing.*;
+
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JPasswordField;
+import javax.swing.JSlider;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 
 
 public class Direktors {
 	static void direktoraPanelis(ArrayList<Treneris> treneruSaraksts, String fNos) {
-		String d, v="", u="", l="", p="";
-		String[] darbibas = {"Pievienot jaunu treneri", "Treneru saraksts + informācija", "Pievienot jaunu pokemonu (skolēnu)"
-				+ "Pokemonu (skolēnu) saraksts", "Atslēgties"};
+		String d, v="", u="", l="", p="", tips, nos;
+		int id=0;
+		String[] darbibas = {"Pievienot jaunu treneri", "Treneru saraksts + informācija", "Pievienot jaunu pokemonu (skolēnu)",
+				"Pokemonu (skolēnu) saraksts", "Atslēgties"};
+		String[] tipi = {"Elektriskais", "Ūdens", "Ledus", "Uguns"};
+		String[] nosaukumi  = new String[3];
 		Treneris t = null;
+		Pokemons pok = null;
+		ArrayList<Pokemons> pokemoni = new ArrayList<Pokemons>();
+		
+		if(treneruSaraksts.size() != 0)
+			id = treneruSaraksts.get(treneruSaraksts.size()-1).getId()+1;
 		
 		do {
 			d = (String)(JOptionPane.showInputDialog(null, "Izvēlies darbību", "Darbību izvēle", 
 					JOptionPane.QUESTION_MESSAGE, null, darbibas, darbibas[0]));
 			if (d.equals(null))
-				d = "Atslēgties";
+				break;
 			//PĀRBAUDĪT CANCEL UN KRUSTIŅUS
 			switch(d) {
 			case "Pievienot jaunu treneri" :
@@ -84,9 +105,9 @@ public class Direktors {
 					t.setUzvards(u);
 					t.setLvards(l);
 					t.setParole(p);
-					//person.setId(id); RISINĀJUMS ID PIEŠĶIRŠANAI!!!!
+					t.setId(id); // NESTRĀDĀ  KOREKTI
 					treneruSaraksts.add(t);
-					//id++;
+					id++;
 					
 					Serializacija.Serializet(treneruSaraksts, fNos);
 				}
@@ -103,7 +124,7 @@ public class Direktors {
 							"Pokemonu akadēmija - direktors", 
 							JOptionPane.QUESTION_MESSAGE, null, treneri, treneri[0]);
 					String s = "=====Trenera informācija=====\n";
-					int id=0;
+					int idA=0;
 					for (int i=0; i<treneruSaraksts.size(); i++) {
 						if(treneruSaraksts.get(i).getUzvards().equals(tr)) {
 							s += "ID: "+treneruSaraksts.get(i).getId()+
@@ -123,22 +144,107 @@ public class Direktors {
 						break;
 					if (o == 1) // "Dzēst"
 						for (int i=0; i<treneruSaraksts.size(); i++) 
-							if(treneruSaraksts.get(i).getId() == id) {
+							if(treneruSaraksts.get(i).getId() == idA) {
 								treneruSaraksts.remove(i);
-								JOptionPane.showMessageDialog(null, "Treneris ar ID: "+id+" ir dzēsts!", 
+								JOptionPane.showMessageDialog(null, "Treneris ar ID: "+idA+" ir dzēsts!", 
 						    			"Pokemonu akadēmija - paziņojums", JOptionPane.INFORMATION_MESSAGE, PokemonuAkademija.sp);
 							}
 				} else 
 					JOptionPane.showMessageDialog(null, "Nav reģistrētu treneru!", 
-			    			"Pokemonu akadēmija - paziņojums", JOptionPane.INFORMATION_MESSAGE, PokemonuAkademija.cp);
+			    			"Pokemonu akadēmija - brīdinājums", JOptionPane.WARNING_MESSAGE, PokemonuAkademija.cp);
 				break;
 			case "Pievienot jaunu pokemonu (skolēnu)" :
+				boolean pokA = false;
+				if(treneruSaraksts.size() != 0) {
+					String[] treneri = new String[treneruSaraksts.size()];
+					
+					for (int i=0; i<treneruSaraksts.size(); i++) 
+						treneri[i] = treneruSaraksts.get(i).getUzvards();
+					
+					String tr = (String) JOptionPane.showInputDialog(null, "Izvēlies treneri:",
+							"Pokemonu akadēmija - pokemona pievienošana", 
+							JOptionPane.QUESTION_MESSAGE, null, treneri, treneri[0]);
+					
+					for (int i=0; i<treneruSaraksts.size(); i++) {
+						if(treneruSaraksts.get(i).getUzvards().equals(tr))
+							pokemoni = treneruSaraksts.get(i).getPokemoni();
+					}
+					
+					tips = (String) JOptionPane.showInputDialog(null, "Izvēlies pokemona tipu:",
+							"Pokemonu akadēmija - pokemona pievienošana", 
+							JOptionPane.QUESTION_MESSAGE, null, tipi, tipi[0]);
+					
+					switch(tips) {
+					case "Elektriskais" :
+						nosaukumi[0] = "Pikachu";
+						nosaukumi[1] = "Luxray";
+						nosaukumi[2] = "Ampharos";
+						break;
+					case "Ūdens" :
+						nosaukumi[0] = "Squirtle";
+						nosaukumi[1] = "Gyarados";
+						nosaukumi[2] = "Lapras";
+						break;
+					case "Ledus" :
+						nosaukumi[0] = "Snorunt";
+						nosaukumi[1] = "Glaceon";
+						nosaukumi[2] = "Frosslass";
+						break;
+					case "Uguns" :
+						nosaukumi[0] = "Charmander";
+						nosaukumi[1] = "Arcanine";
+						nosaukumi[2] = "Ninetales";
+						break;
+					}
+					
+					int sk=0;
+					do {
+						pokA = false;
+						nos = (String) JOptionPane.showInputDialog(null, "Izvēlies pokemonu:",
+								"Pokemonu akadēmija - pokemona pievienošana", 
+								JOptionPane.QUESTION_MESSAGE, null, nosaukumi, nosaukumi[0]);
+						if (nos.equals(null))
+							break;
+						
+						if(sk == 3) {
+							JOptionPane.showMessageDialog(null, "Izskatās, ka šim trenerim jau ir visi šī tipa pokemoni!", 
+					    			"Pokemonu akadēmija - brīdinājums", JOptionPane.WARNING_MESSAGE, PokemonuAkademija.cp);
+							break;
+						}
+							
+						
+						// Pārbaude, vai trenera Pokemonu sarakstā jau nav izvēlētais pokemons, ja ir - prasa vēlreiz
+						if(pokemoni != null) {
+							for (int i=0; i<pokemoni.size(); i++) {
+								if (pokemoni.get(i).getNos().equals(nos))
+									pokA = true;
+								sk++;
+							}
+							
+							if (pokA == true) 
+								JOptionPane.showMessageDialog(null, "Šim trenerim jau ir šāds pokemons!", 
+						    			"Pokemonu akadēmija - brīdinājums", JOptionPane.WARNING_MESSAGE, PokemonuAkademija.sp);
+						}
+						
+					} while (pokA == true);
+					
+					if(nos.equals(null) || sk == 3)
+						break;
+					
+					// skParbaude vai varbūt ievietot slaideri
+					int limenis = Integer.parseInt(JOptionPane.showInputDialog(null, "Pokemona līmenis: ", "Pokemonu akadēmija - pokemona pievienošana"));
+					
+					//POKEMONA OBJEKTA IZVEIDE
+					
+				} else
+					JOptionPane.showMessageDialog(null, "Ir jābūt reģistrētam vismaz 1 trenerim!", 
+			    			"Pokemonu akadēmija - brīdinājums", JOptionPane.WARNING_MESSAGE, PokemonuAkademija.cp);
 				break;
 			case "Pokemonu (skolēnu) saraksts" :
 				break;
 			case "Atslēgties" :
 				JOptionPane.showMessageDialog(null, "Bye, bye!", 
-						"Pokemonu akadēmija - paziņojums", JOptionPane.WARNING_MESSAGE, PokemonuAkademija.sp);
+						"Pokemonu akadēmija - paziņojums", JOptionPane.WARNING_MESSAGE, PokemonuAkademija.cryp);
 				break;
 			}
 		

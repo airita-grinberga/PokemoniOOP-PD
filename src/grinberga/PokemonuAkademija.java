@@ -84,8 +84,9 @@ public class PokemonuAkademija {
 					if(!s.equals("-1")) {
 						p = s.substring(0, s.indexOf("#"));
 						lvards = s.substring(s.indexOf("#")+1, s.length());
-							    
-						if(lvards.equals("esesmudirektors") && p.equals("qwerty"))
+							 
+						// NOMAINĪT PAROLI
+						if(lvards.equals("d") && p.equals("qwerty"))
 							JOptionPane.showMessageDialog(null, "Pieslēgšanās vieksmīga!", 
 									"Pokemonu akadēmija - paziņojums", JOptionPane.INFORMATION_MESSAGE, hp);
 						else
@@ -96,7 +97,7 @@ public class PokemonuAkademija {
 						break;
 					}
 						    
-				} while(!lvards.equals("esesmudirektors") || !p.equals("qwerty"));
+				} while(!lvards.equals("d") || !p.equals("qwerty"));
 				if(a == false) 
 					Direktors.direktoraPanelis(treneruSaraksts, fNos);
 				
