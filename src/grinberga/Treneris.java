@@ -9,7 +9,7 @@ public class Treneris implements Serializable  {
 	//Atribūti
 	private String lietotajvards, parole, vards, uzvards;
 	private int id;
-	private ArrayList<Pokemons> pokemoni;
+	private ArrayList<Pokemons> pokemoni = new ArrayList<Pokemons>();
 
 	
 	public Treneris() {}
@@ -61,7 +61,10 @@ public class Treneris implements Serializable  {
 	}
 	
 	public void setPokemoni(ArrayList<Pokemons> pokemoni) {
-		this.pokemoni = new ArrayList<Pokemons>();
+	    if (pokemoni == null)
+	        this.pokemoni = new ArrayList<>();
+	    else
+	        this.pokemoni = pokemoni;
 	}
 	
 }

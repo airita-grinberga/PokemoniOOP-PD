@@ -1,6 +1,10 @@
 package grinberga;
 
-public abstract class Pokemons {
+import java.io.Serializable;
+
+public abstract class Pokemons implements Serializable {
+	private static final long serialVersionUID = -3244452916550137295L;
+	
 	// Atribūti - visiem pokemoniem kopīgi
 	private String nosaukums, tips, treneris;
 	private int limenis, hp, sakumaEnergija, energija, xp, id, energijasPaterins;
@@ -29,6 +33,10 @@ public abstract class Pokemons {
 	public int getHP() { return hp; }
 	public int getEnergija() { return energija; }
 	public int getEnergijasP() { return energijasPaterins; }
+	public int getSakEnergija() { return sakumaEnergija; }
 	public int getXP() { return xp; }
 	public int getID() { return id; }
+	
+	// Metodes
+	public abstract String unikalsInfo();
 }
