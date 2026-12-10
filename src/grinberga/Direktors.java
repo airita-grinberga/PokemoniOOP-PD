@@ -1,22 +1,8 @@
 package grinberga;
 
-import java.awt.BorderLayout;
-import java.awt.FlowLayout;
-import java.awt.GridLayout;
-import java.util.ArrayList;
-
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JPasswordField;
-import javax.swing.JSlider;
-import javax.swing.JTextField;
-import javax.swing.SwingConstants;
-import javax.swing.event.ChangeEvent;
-import javax.swing.event.ChangeListener;
-
+import java.awt.*;
+import java.util.*;
+import javax.swing.*;
 
 public class Direktors {
 	static void direktoraPanelis(ArrayList<Treneris> treneruSaraksts, String fNos) {
@@ -32,13 +18,14 @@ public class Direktors {
 		
 		if(treneruSaraksts.size() != 0)
 			id = treneruSaraksts.get(treneruSaraksts.size()-1).getId()+1;
+		System.out.println(id);
 		
 		do {
 			d = (String)(JOptionPane.showInputDialog(null, "Izvēlies darbību", "Darbību izvēle", 
 					JOptionPane.QUESTION_MESSAGE, null, darbibas, darbibas[0]));
-			if (d.equals(null))
+			if (d == null)
 				break;
-			//PĀRBAUDĪT CANCEL UN KRUSTIŅUS
+			
 			switch(d) {
 			case "Pievienot jaunu treneri" :
 				t = new Treneris();
@@ -232,7 +219,7 @@ public class Direktors {
 						break;
 					
 					// skParbaude vai varbūt ievietot slaideri
-					int limenis = Integer.parseInt(JOptionPane.showInputDialog(null, "Pokemona līmenis: ", "Pokemonu akadēmija - pokemona pievienošana"));
+					//int limenis = Integer.parseInt(JOptionPane.showInputDialog(null, "Pokemona līmenis: ", "Pokemonu akadēmija - pokemona pievienošana"));
 					
 					//POKEMONA OBJEKTA IZVEIDE
 					

@@ -3,19 +3,21 @@ package grinberga;
 public abstract class Pokemons {
 	// Atribūti - visiem pokemoniem kopīgi
 	private String nosaukums, tips, treneris;
-	private int limenis, hp, energija, xp, id;
+	private int limenis, hp, sakumaEnergija, energija, xp, id, energijasPaterins;
 	
 	// Konstruktors
 	protected Pokemons(String nosaukums, String tips, String treneris, 
-			int limenis, int hp, int energija, int xp, int id) {
+			int limenis, int id, int energijasPaterins, int sakumaEnergija) {
 		this.nosaukums = nosaukums;
 		this.tips = tips;
 		this.treneris = treneris;
 		this.limenis = limenis;
-		this.hp = 100+(limenis*10); // HP aprēķina formula
-		this.energija = energija;
-		this.xp = 0;
+		hp = 100+(limenis*10); // HP aprēķina formula
+		this.sakumaEnergija = sakumaEnergija;
+		energija = sakumaEnergija+limenis*2;
+		xp = 0;
 		this.id = id;
+		this.energijasPaterins = energijasPaterins;
 		
 	}
 	
@@ -26,6 +28,7 @@ public abstract class Pokemons {
 	public int getLimenis() { return limenis; }
 	public int getHP() { return hp; }
 	public int getEnergija() { return energija; }
+	public int getEnergijasP() { return energijasPaterins; }
 	public int getXP() { return xp; }
 	public int getID() { return id; }
 }
