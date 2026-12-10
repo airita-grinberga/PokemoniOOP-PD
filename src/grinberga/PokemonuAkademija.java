@@ -73,7 +73,7 @@ public class PokemonuAkademija {
 				} while(atrasts == false);
 				
 				if(a == false) {
-					//TreneraPanelis.izvele();
+					TreneraPanelis.izvele();
 				}
 			} else if(l == 1) {
 				// Direktora pieslēgšanās funkkcionalitāte
