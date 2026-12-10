@@ -37,6 +37,7 @@ public class PokemonuAkademija {
 			
 			if (l == 0) {
 				// Treneris pieslēdzas sistēmai ar savu username un paroli
+				Treneris t = new Treneris();
 				a = false;
 				int np = 0;
 				do {
@@ -47,9 +48,10 @@ public class PokemonuAkademija {
 						lvards = s.substring(s.indexOf("#")+1, s.length());
 							    
 						for(int i=0; i<treneruSaraksts.size(); i++) {
-//							if(tereneruSaraksts.get(i).getUsername().equals(lvards) && 
-//									tereneruSaraksts.get(i).getPassword().equals(p)) {
-//								t = tereneruSaraksts.get(i);
+							if(treneruSaraksts.get(i).getLvards().equals(lvards) && 
+									treneruSaraksts.get(i).getParole().equals(p)) {
+								t = treneruSaraksts.get(i);
+							}
 								atrasts = true;
 							}
 						
@@ -73,7 +75,7 @@ public class PokemonuAkademija {
 				} while(atrasts == false);
 				
 				if(a == false) {
-					TreneraPanelis.izvele();
+					TreneraPanelis.izvele(t);
 				}
 			} else if(l == 1) {
 				// Direktora pieslēgšanās funkkcionalitāte

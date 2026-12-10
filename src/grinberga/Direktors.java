@@ -193,7 +193,7 @@ public class Direktors {
 						nos = (String) JOptionPane.showInputDialog(null, "Izvēlies pokemonu:",
 								"Pokemonu akadēmija - pokemona pievienošana", 
 								JOptionPane.QUESTION_MESSAGE, null, nosaukumi, nosaukumi[0]);
-						if (nos.equals(null))
+						if (nos == null)
 							break;
 						
 						// Tiek pieņemts, ka ir mēģināts pievienot visus pokemonus
@@ -220,7 +220,7 @@ public class Direktors {
 						
 					} while (pokA == true);
 					
-					if(nos.equals(null) || sk == 3)
+					if(nos == null || sk == 3)
 						break;
 					
 					// skParbaude vai SLAIDERIS
