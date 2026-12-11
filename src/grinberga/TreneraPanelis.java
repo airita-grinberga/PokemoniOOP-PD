@@ -10,7 +10,7 @@ public class TreneraPanelis {
 		pokemoni = null;
 		pokemoni = treneris.getPokemoni();
 
-		if(pokemoni == null) {
+		if(pokemoni.size() == 0) {
 			JOptionPane.showMessageDialog(null, "Diemžēl Tev nav pokemonu!"
 					+ "\n\n\nSazinies ar direktoru: +371 20000000", 
 	    			"Pokemonu akadēmija - brīdinājums", JOptionPane.WARNING_MESSAGE, PokemonuAkademija.sp);
@@ -75,6 +75,15 @@ public class TreneraPanelis {
 				break;
 			case "Trenēt pokemonu" :
 				pok = pokemonaIzvele(pokemoni, treneris);
+				if(pok != null) {
+					String[] trenini = {"Spēka", "Ātruma", "Izturības"};
+					String trenins = (String) JOptionPane.showInputDialog(null, "Izvēlies treniņa veidu:",
+							"Pokemonu akadēmija - trenēšana", 
+							JOptionPane.QUESTION_MESSAGE, null, trenini, trenini[0]);
+					if(trenins == null)
+						break;
+					pok.trenet(trenins);
+				}
 				break;
 			case "Dziedēt pokemonu" :
 				pok = pokemonaIzvele(pokemoni, treneris);

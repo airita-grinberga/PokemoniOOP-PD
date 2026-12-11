@@ -39,4 +39,5 @@ public abstract class Pokemons implements Serializable {
 	// Metodes
 	public abstract String unikalsInfo();
 	public abstract void dziedet();
+	public abstract void trenet(String trenins);
 }

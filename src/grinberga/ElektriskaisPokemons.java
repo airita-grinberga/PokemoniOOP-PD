@@ -43,5 +43,58 @@ public class ElektriskaisPokemons extends Pokemons {
 		        JOptionPane.INFORMATION_MESSAGE, PokemonuAkademija.hp);
 		}
 	}
+	
+	@Override
+	public void trenet(String trenins) {
+		// tiredPikachu.gif
+		if(energija < 10) {
+		    JOptionPane.showMessageDialog(null, "Pokemonam nav pietiekami daudz enerģijas!", "Pokemonu akadēmija - trenēšana", 
+		        JOptionPane.WARNING_MESSAGE);
+		    return;
+		}
+		switch(trenins) {
+		case "Spēka" :
+			xp += 30;
+			energija -= 15;
+			zibensSpeks += 2;
+			JOptionPane.showMessageDialog(null, "Spēka treniņš izdevies!"+"\nXP: "+xp+
+					"\nEnerģija: "+energija+"\nZibens spēks: "+zibensSpeks, 
+		    		"Pokemonu akadēmija - trenēšana", JOptionPane.INFORMATION_MESSAGE, PokemonuAkademija.hp);
+			break;
+		case "Ātruma" :
+			xp += 20;
+			energija -= 10;
+			elektribasLadins += 5;
+			JOptionPane.showMessageDialog(null, "Ātruma treniņš izdevies!"+"\nXP: "+xp+
+					"\nEnerģija: "+energija+"\nElektrības lādiņš: "+elektribasLadins, 
+		    		"Pokemonu akadēmija - trenēšana", JOptionPane.INFORMATION_MESSAGE, PokemonuAkademija.hp);
+			break;
+		case "Izturības" :
+			xp += 15;
+			energija -= 5;
+			hp += 5;
+			JOptionPane.showMessageDialog(null, "Izturības treniņš izdevies!"+"\nXP: "+xp+
+					"\nEnerģija: "+energija+"\nHP: "+hp, 
+		    		"Pokemonu akadēmija - trenēšana", JOptionPane.INFORMATION_MESSAGE, PokemonuAkademija.hp);
+			break;
+		}
+		
+		if(limenis == 100) {
+			JOptionPane.showMessageDialog(null, nosaukums+" ir sasniedzis maksimālo līmeni!", 
+		    		"Pokemonu akadēmija - trenēšana", JOptionPane.INFORMATION_MESSAGE, PokemonuAkademija.hp);
+			return;
+		}
+		
+		if(xp >= limenis * 50) {
+		    limenis++;
+		    xp = 0;
+		    JOptionPane.showMessageDialog(null, "Yayy!! "+nosaukums+" izdevās sasniegt "+limenis+". līmeni!", 
+		    		"Pokemonu akadēmija - trenēšana", JOptionPane.INFORMATION_MESSAGE, PokemonuAkademija.hp);
+		}
+		else
+			//PIELIKT CIK XP PIETRŪKST
+			 JOptionPane.showMessageDialog(null, "Diemžēl "+nosaukums+" pietrūkst XP, lai palielinātu līmeni!", 
+			    		"Pokemonu akadēmija - trenēšana", JOptionPane.INFORMATION_MESSAGE, PokemonuAkademija.sp);
+	}
 
 }
