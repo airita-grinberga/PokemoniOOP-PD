@@ -23,8 +23,8 @@ public class TreneraPanelis {
 			pokMas[i] = pokemoni.get(i).getNos();
 		
 		pokemons = (String) JOptionPane.showInputDialog(null, "Izvēlies pokemonu:",
-				"Pokemonu akadēmija - dziedēšana", 
-				JOptionPane.QUESTION_MESSAGE, null, pokMas, pokMas[0]);
+				"Pokemonu akadēmija - izvēle", 
+				JOptionPane.QUESTION_MESSAGE, PokemonuAkademija.cp, pokMas, pokMas[0]);
 		if (pokemons == null)
 			return null;
 		
@@ -44,7 +44,7 @@ public class TreneraPanelis {
 		do {
 			darbiba = (String) JOptionPane.showInputDialog(null, "Izvēlies darbību:",
 					"Pokemonu akadēmija - trenera panelis", 
-					JOptionPane.QUESTION_MESSAGE, null, darbibas, darbibas[0]);
+					JOptionPane.QUESTION_MESSAGE, PokemonuAkademija.cp2, darbibas, darbibas[0]);
 			if (darbiba == null)
 				darbiba = "Atslēgties";
 			
@@ -64,12 +64,11 @@ public class TreneraPanelis {
 						"\nEnerģijas patēriņš: "+pok.getEnergijasP()+
 						"\nAttīstības līmenis: "+pok.getALimenis()+
 						"\nXP: "+pok.getXP()+
-						"\n"+"-".repeat(20)+"\nUNIKĀLAIS INFO"+
+						"\n"+"-".repeat(20)+"UNIKĀLAIS INFO"+
 						"\n"+pok.unikalsInfo();
 						
-				// KATRAM POKEMONAM SAVS GIF
 				JOptionPane.showMessageDialog(null, s, "Pokemonu akadēmija - pokemona info", 
-						JOptionPane.INFORMATION_MESSAGE);
+						JOptionPane.INFORMATION_MESSAGE, pok.b);
 				break;
 			case "Rīkot treniņcīņu" :
 				break;
@@ -79,7 +78,7 @@ public class TreneraPanelis {
 					String[] trenini = {"Spēka", "Ātruma", "Izturības"};
 					String trenins = (String) JOptionPane.showInputDialog(null, "Izvēlies treniņa veidu:",
 							"Pokemonu akadēmija - trenēšana", 
-							JOptionPane.QUESTION_MESSAGE, null, trenini, trenini[0]);
+							JOptionPane.QUESTION_MESSAGE, PokemonuAkademija.ep, trenini, trenini[0]);
 					if(trenins == null)
 						break;
 					pok.trenet(trenins);
@@ -93,7 +92,7 @@ public class TreneraPanelis {
 			case "Attīstīt pokemonu" :
 				pok = pokemonaIzvele(pokemoni, treneris);
 				if(pok != null)
-					//pok.attistit();
+					pok.attistit();
 				break;
 			case "Atslēgties" :
 				JOptionPane.showMessageDialog(null, "Bye, bye!", 

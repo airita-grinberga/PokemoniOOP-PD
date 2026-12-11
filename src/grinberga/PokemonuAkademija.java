@@ -8,6 +8,8 @@ public class PokemonuAkademija {
 	//Dažādu gifu iestatīšana - citas klases tiem arī var piekļūt
 	public static ImageIcon wp = Metodes.iestatitBildi("wavingPikachu.gif");
 	public static ImageIcon cp = Metodes.iestatitBildi("confusedPikachu.gif");
+	public static ImageIcon cp2 = Metodes.iestatitBildi("confusedPokemon2.gif");
+	public static ImageIcon ep = Metodes.iestatitBildi("energeticPikachu.gif");
 	public static ImageIcon sp = Metodes.iestatitBildi("sadPikachu.gif");
 	public static ImageIcon hp = Metodes.iestatitBildi("happyPokemon.gif");
 	public static ImageIcon cryp = Metodes.iestatitBildi("cryingPokemon.gif");
@@ -107,5 +109,6 @@ public class PokemonuAkademija {
 		} while(l != -1 || l != 2);
 		
 		//Serializācija
+		Serializacija.Serializet(treneruSaraksts, fNos);
 	}
 }

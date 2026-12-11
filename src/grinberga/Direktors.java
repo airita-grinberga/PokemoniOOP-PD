@@ -21,7 +21,7 @@ public class Direktors {
 		
 		do {
 			d = (String)(JOptionPane.showInputDialog(null, "Izvēlies darbību", "Darbību izvēle", 
-					JOptionPane.QUESTION_MESSAGE, null, darbibas, darbibas[0]));
+					JOptionPane.QUESTION_MESSAGE, PokemonuAkademija.cp2, darbibas, darbibas[0]));
 			if (d == null)
 				d = "Atslēgties";
 			
@@ -109,7 +109,10 @@ public class Direktors {
 					
 					String tr = (String) JOptionPane.showInputDialog(null, "Treneru saraksts (izvēlies, lai apskatītu informāciju)",
 							"Pokemonu akadēmija - direktors", 
-							JOptionPane.QUESTION_MESSAGE, null, treneri, treneri[0]);
+							JOptionPane.QUESTION_MESSAGE, PokemonuAkademija.cp2, treneri, treneri[0]);
+					if (tr == null)
+						break;
+					
 					String s = "=====Trenera informācija=====\n";
 					int idA=0;
 					for (int i=0; i<treneruSaraksts.size(); i++) {
@@ -152,7 +155,9 @@ public class Direktors {
 					
 					String tr = (String) JOptionPane.showInputDialog(null, "Izvēlies treneri:",
 							"Pokemonu akadēmija - pokemona pievienošana", 
-							JOptionPane.QUESTION_MESSAGE, null, treneri, treneri[0]);
+							JOptionPane.QUESTION_MESSAGE, PokemonuAkademija.cp2, treneri, treneri[0]);
+					if(tr == null)
+						break;
 					
 					for (int i=0; i<treneruSaraksts.size(); i++) {
 						if(treneruSaraksts.get(i).getUzvards().equals(tr))
@@ -161,7 +166,9 @@ public class Direktors {
 					
 					tips = (String) JOptionPane.showInputDialog(null, "Izvēlies pokemona tipu:",
 							"Pokemonu akadēmija - pokemona pievienošana", 
-							JOptionPane.QUESTION_MESSAGE, null, tipi, tipi[0]);
+							JOptionPane.QUESTION_MESSAGE, PokemonuAkademija.cp, tipi, tipi[0]);
+					if(tips == null)
+						break;
 					
 					// Atkarībā no izvēlētā tipa, tiek pievienoti 3 dažādi nosaukumi, kurus varēs izvēlēties
 					switch(tips) {
@@ -192,7 +199,7 @@ public class Direktors {
 						pokA = false;
 						nos = (String) JOptionPane.showInputDialog(null, "Izvēlies pokemonu:",
 								"Pokemonu akadēmija - pokemona pievienošana", 
-								JOptionPane.QUESTION_MESSAGE, null, nosaukumi, nosaukumi[0]);
+								JOptionPane.QUESTION_MESSAGE, PokemonuAkademija.cp, nosaukumi, nosaukumi[0]);
 						if (nos == null)
 							break;
 						
@@ -222,9 +229,7 @@ public class Direktors {
 					
 					if(nos == null || sk == 3)
 						break;
-					
-					// skParbaude vai SLAIDERIS
-					int limenis = Integer.parseInt(JOptionPane.showInputDialog(null, "Pokemona līmenis: "));
+			
 					Treneris treneris = null;
 					for(int i=0; i<treneruSaraksts.size(); i++) {
 						if(treneruSaraksts.get(i).getUzvards().equals(tr))
@@ -237,16 +242,16 @@ public class Direktors {
 					
 					// Pokemona objekta izveide atkarībā no izvēlētā tipa
 					if(tips.equals("Elektriskais")) {
-						pok = new ElektriskaisPokemons(nos, tips, tr, limenis, idPok, 20, 100);
+						pok = new ElektriskaisPokemons(nos, tips, tr, 1, idPok, 20, 100);
 						treneris.getPokemoni().add(pok);
 					} else if(tips.equals("Ūdens")) {
-						pok = new UdensPokemons(nos, tips, tr, limenis, idPok, 8, 80);
+						pok = new UdensPokemons(nos, tips, tr, 1, idPok, 8, 80);
 						treneris.getPokemoni().add(pok);
 					} else if(tips.equals("Uguns")) {
-						pok = new UgunsPokemons(nos, tips, tr, limenis, idPok, 15, 90);
+						pok = new UgunsPokemons(nos, tips, tr, 1, idPok, 15, 90);
 						treneris.getPokemoni().add(pok);
 					} else {
-						pok = new LedusPokemons(nos, tips, tr, limenis, idPok, 12, 70);
+						pok = new LedusPokemons(nos, tips, tr, 1, idPok, 12, 70);
 						treneris.getPokemoni().add(pok);
 					}
 					
@@ -267,7 +272,9 @@ public class Direktors {
 					
 					String tr = (String) JOptionPane.showInputDialog(null, "Izvēlies treneri:",
 							"Pokemonu akadēmija - pokemonu saraksts", 
-							JOptionPane.QUESTION_MESSAGE, null, treneri, treneri[0]);
+							JOptionPane.QUESTION_MESSAGE, PokemonuAkademija.cp2, treneri, treneri[0]);
+					if(tr == null)
+						break;
 					
 					pokemoni = null;
 
@@ -292,7 +299,9 @@ public class Direktors {
 					
 					String pokemons = (String) JOptionPane.showInputDialog(null, "Izvēlies pokemonu:",
 							"Pokemonu akadēmija - pokemonu saraksts", 
-							JOptionPane.QUESTION_MESSAGE, null, pokMas, pokMas[0]);
+							JOptionPane.QUESTION_MESSAGE, PokemonuAkademija.cp, pokMas, pokMas[0]);
+					if(pokemons == null)
+						break;
 					
 					String s = "=====Pokemona informācija=====\n";
 					int idP=0;
@@ -308,6 +317,7 @@ public class Direktors {
 									"\nEnerģijas patēriņš: "+pokemoni.get(i).getEnergijasP()+
 									"\nAttīstības līmenis: "+pok.getALimenis()+
 									"\nXP: "+pokemoni.get(i).getXP()+
+									"\n"+"-".repeat(20)+"UNIKĀLAIS INFO"+
 									"\n"+pokemoni.get(i).unikalsInfo();
 							idP = pokemoni.get(i).getID();
 						}
@@ -316,7 +326,7 @@ public class Direktors {
 					Object[] options = {"Labi", "Dzēst", "Atcelt"};
 					int o = JOptionPane.showOptionDialog(null, s, 
 									"Pokemonu akadēmija - pokemona info", JOptionPane.DEFAULT_OPTION, 
-									JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
+									JOptionPane.QUESTION_MESSAGE, pok.b, options, options[0]);
 					if (o == -1 || o == 2 || o == 0)
 						break;
 					if (o == 1) // "Dzēst"

@@ -1,6 +1,7 @@
 package grinberga;
 
 import java.io.Serializable;
+import javax.swing.ImageIcon;
 
 public abstract class Pokemons implements Serializable {
 	private static final long serialVersionUID = -3244452916550137295L;
@@ -8,6 +9,7 @@ public abstract class Pokemons implements Serializable {
 	// Atribūti - visiem pokemoniem kopīgi
 	public String nosaukums, tips, treneris;
 	public int limenis, sakumaEnergija, energija, xp, id, energijasPaterins, attistibasLimenis;
+	public ImageIcon b;
 	
 	// Konstruktors
 	protected Pokemons(String nosaukums, String tips, String treneris, 
@@ -22,6 +24,7 @@ public abstract class Pokemons implements Serializable {
 		this.id = id;
 		this.energijasPaterins = energijasPaterins;
 		attistibasLimenis = 1;
+		b = Metodes.iestatitBildi(nosaukums+".gif");
 		
 	}
 	
