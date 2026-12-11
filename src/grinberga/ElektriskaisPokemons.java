@@ -23,7 +23,8 @@ public class ElektriskaisPokemons extends Pokemons {
 	
 	@Override
 	public String unikalsInfo() {
-		return "\nZibens spēks: "+zibensSpeks+
+		return "\nHP: "+hp+
+				"\nZibens spēks: "+zibensSpeks+
 				"\nParalizēšanas iespēja: "+paralizesanasIespeja+
 				"\nPārslodzes līmenis: "+parslodzesLimenis+
 				"\nElektrības lādiņs: "+elektribasLadins;
@@ -95,6 +96,30 @@ public class ElektriskaisPokemons extends Pokemons {
 			//PIELIKT CIK XP PIETRŪKST
 			 JOptionPane.showMessageDialog(null, "Diemžēl "+nosaukums+" pietrūkst XP, lai palielinātu līmeni!", 
 			    		"Pokemonu akadēmija - trenēšana", JOptionPane.INFORMATION_MESSAGE, PokemonuAkademija.sp);
+	}
+	
+	@Override
+	public void attistit() {
+		if(limenis == 15 && attistibasLimenis == 1) {
+			attistibasLimenis = 2;
+			hp += 20;
+			energija += 10;
+			zibensSpeks += 10;
+			paralizesanasIespeja += 0.05;
+			parslodzesLimenis += 5;
+			elektribasLadins += 15;
+			
+		} else if(limenis == 30 && attistibasLimenis == 2) {
+			attistibasLimenis = 3;
+			hp += 20;
+			energija += 10;
+			zibensSpeks += 20;
+			paralizesanasIespeja += 0.1;
+			parslodzesLimenis += 10;
+			elektribasLadins += 30;
+		} else 
+		    JOptionPane.showMessageDialog(null, nosaukums+" vēl nav gatavs attīstīties!", 
+		    		"Pokemonu akadēmija - attīstība", JOptionPane.INFORMATION_MESSAGE, PokemonuAkademija.sp);
 	}
 
 }

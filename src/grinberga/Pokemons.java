@@ -7,7 +7,7 @@ public abstract class Pokemons implements Serializable {
 	
 	// Atribūti - visiem pokemoniem kopīgi
 	public String nosaukums, tips, treneris;
-	public int limenis, sakumaEnergija, energija, xp, id, energijasPaterins;
+	public int limenis, sakumaEnergija, energija, xp, id, energijasPaterins, attistibasLimenis;
 	
 	// Konstruktors
 	protected Pokemons(String nosaukums, String tips, String treneris, 
@@ -21,6 +21,7 @@ public abstract class Pokemons implements Serializable {
 		xp = 0;
 		this.id = id;
 		this.energijasPaterins = energijasPaterins;
+		attistibasLimenis = 1;
 		
 	}
 	
@@ -29,7 +30,7 @@ public abstract class Pokemons implements Serializable {
 	public String getTips() { return tips; }
 	public String getTreneris() { return treneris; }
 	public int getLimenis() { return limenis; }
-	//public int getHP() { return hp; }
+	public int getALimenis() { return attistibasLimenis; }
 	public int getEnergija() { return energija; }
 	public int getEnergijasP() { return energijasPaterins; }
 	public int getSakEnergija() { return sakumaEnergija; }
@@ -40,4 +41,5 @@ public abstract class Pokemons implements Serializable {
 	public abstract String unikalsInfo();
 	public abstract void dziedet();
 	public abstract void trenet(String trenins);
+	public abstract void attistit();
 }

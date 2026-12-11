@@ -62,7 +62,7 @@ public class TreneraPanelis {
 						"\nSākotnējā enerģija: "+pok.getSakEnergija()+
 						"\nPašreizējā enerģija: "+pok.getEnergija()+
 						"\nEnerģijas patēriņš: "+pok.getEnergijasP()+
-						//"\nHP: "+pokemoni.get(i).getHP()+ PALIKT ZEM UNIKĀLĀ INFO
+						"\nAttīstības līmenis: "+pok.getALimenis()+
 						"\nXP: "+pok.getXP()+
 						"\n"+"-".repeat(20)+"\nUNIKĀLAIS INFO"+
 						"\n"+pok.unikalsInfo();
@@ -91,6 +91,9 @@ public class TreneraPanelis {
 					pok.dziedet();
 				break;
 			case "Attīstīt pokemonu" :
+				pok = pokemonaIzvele(pokemoni, treneris);
+				if(pok != null)
+					//pok.attistit();
 				break;
 			case "Atslēgties" :
 				JOptionPane.showMessageDialog(null, "Bye, bye!", 

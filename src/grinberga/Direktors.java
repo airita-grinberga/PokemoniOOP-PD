@@ -306,7 +306,7 @@ public class Direktors {
 									"\nSākotnējā enerģija: "+pokemoni.get(i).getSakEnergija()+
 									"\nPašreizējā enerģija: "+pokemoni.get(i).getEnergija()+
 									"\nEnerģijas patēriņš: "+pokemoni.get(i).getEnergijasP()+
-									//"\nHP: "+pokemoni.get(i).getHP()+ PALIKT ZEM UNIKĀLĀ INFO
+									"\nAttīstības līmenis: "+pok.getALimenis()+
 									"\nXP: "+pokemoni.get(i).getXP()+
 									"\n"+pokemoni.get(i).unikalsInfo();
 							idP = pokemoni.get(i).getID();

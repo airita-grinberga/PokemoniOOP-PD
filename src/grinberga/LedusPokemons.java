@@ -24,7 +24,8 @@ public class LedusPokemons extends Pokemons {
 	
 	@Override
 	public String unikalsInfo() {
-		return "\n:Ledus spēks: "+ledusSpeks+
+		return 	"\nHP: "+hp+
+				"\n:Ledus spēks: "+ledusSpeks+
 				"\nSasldēšanas iespēja: "+sasaldesanasIespeja+
 				"\nAukstuma līmenis: "+aukstumaLimenis+
 				"\nAizsardzība: "+aizsardziba;
@@ -96,5 +97,29 @@ public class LedusPokemons extends Pokemons {
 			//PIELIKT CIK XP PIETRŪKST
 			 JOptionPane.showMessageDialog(null, "Diemžēl "+nosaukums+" pietrūkst XP, lai palielinātu līmeni!", 
 			    		"Pokemonu akadēmija - trenēšana", JOptionPane.INFORMATION_MESSAGE, PokemonuAkademija.sp);
+	}
+	
+	@Override
+	public void attistit() {
+		if(limenis == 15 && attistibasLimenis == 1) {
+			attistibasLimenis = 2;
+			hp += 20;
+			energija += 10;
+			ledusSpeks += 10;
+			sasaldesanasIespeja += 0.05;
+			aukstumaLimenis += 5;
+			aizsardziba += 10;
+			
+		} else if(limenis == 30 && attistibasLimenis == 2) {
+			attistibasLimenis = 3;
+			hp += 20;
+			energija += 10;
+			ledusSpeks += 20;
+			sasaldesanasIespeja += 0.1;
+			aukstumaLimenis += 10;
+			aizsardziba += 20;
+		} else 
+		    JOptionPane.showMessageDialog(null, nosaukums+" vēl nav gatavs attīstīties!", 
+		    		"Pokemonu akadēmija - attīstība", JOptionPane.INFORMATION_MESSAGE, PokemonuAkademija.sp);
 	}
 }

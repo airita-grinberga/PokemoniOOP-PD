@@ -23,7 +23,8 @@ public class UdensPokemons extends Pokemons {
 	
 	@Override
 	public String unikalsInfo() {
-		return "\nŪdens spēks: "+udensSpeks+
+		return 	"\nHP: "+hp+
+				"\nŪdens spēks: "+udensSpeks+
 				"\nDziedēšanas spēks: "+dziedesanasSpeks+
 				"\nIegremdēšanas līmenis: "+iegremdesanasLimenis+
 				"\nAizsardzība: "+aizsardziba;
@@ -95,5 +96,29 @@ public class UdensPokemons extends Pokemons {
 			//PIELIKT CIK XP PIETRŪKST
 			 JOptionPane.showMessageDialog(null, "Diemžēl "+nosaukums+" pietrūkst XP, lai palielinātu līmeni!", 
 			    		"Pokemonu akadēmija - trenēšana", JOptionPane.INFORMATION_MESSAGE, PokemonuAkademija.sp);
+	}
+	
+	@Override
+	public void attistit() {
+		if(limenis == 15 && attistibasLimenis == 1) {
+			attistibasLimenis = 2;
+			hp += 20;
+			energija += 10;
+			udensSpeks += 8;
+			dziedesanasSpeks += 12;
+			iegremdesanasLimenis += 5;
+			aizsardziba += 10;
+			
+		} else if(limenis == 30 && attistibasLimenis == 2) {
+			attistibasLimenis = 3;
+			hp += 20;
+			energija += 20;
+			udensSpeks += 16;
+			dziedesanasSpeks += 24;
+			iegremdesanasLimenis += 10;
+			aizsardziba += 20;
+		} else 
+		    JOptionPane.showMessageDialog(null, nosaukums+" vēl nav gatavs attīstīties!", 
+		    		"Pokemonu akadēmija - attīstība", JOptionPane.INFORMATION_MESSAGE, PokemonuAkademija.sp);
 	}
 }

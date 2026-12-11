@@ -24,7 +24,8 @@ public class UgunsPokemons extends Pokemons {
 
 	@Override
 	public String unikalsInfo() {
-		return "\nUguns spēks: "+ugunsSpeks+
+		return 	"\nHP: "+hp+
+				"\nUguns spēks: "+ugunsSpeks+
 				"\nDedzināšanas iespēja: "+dedzinasanasIespeja+
 				"\nKarstuma līmenis: "+karstumaLimenis+
 				"\nLiesmu intensitāte: "+liesmuIntensitate;
@@ -96,5 +97,29 @@ public class UgunsPokemons extends Pokemons {
 			//PIELIKT CIK XP PIETRŪKST
 			 JOptionPane.showMessageDialog(null, "Diemžēl "+nosaukums+" pietrūkst XP, lai palielinātu līmeni!", 
 			    		"Pokemonu akadēmija - trenēšana", JOptionPane.INFORMATION_MESSAGE, PokemonuAkademija.sp);
+	}
+	
+	@Override
+	public void attistit() {
+		if(limenis == 15 && attistibasLimenis == 1) {
+			attistibasLimenis = 2;
+			hp += 20;
+			energija += 10;
+			ugunsSpeks += 12;
+			dedzinasanasIespeja += 0.05;
+			karstumaLimenis += 8;
+			liesmuIntensitate += 10;
+			
+		} else if(limenis == 30 && attistibasLimenis == 2) {
+			attistibasLimenis = 3;
+			hp += 20;
+			energija += 16;
+			ugunsSpeks += 24;
+			dedzinasanasIespeja += 0.1;
+			karstumaLimenis += 16;
+			liesmuIntensitate += 20;
+		} else 
+		    JOptionPane.showMessageDialog(null, nosaukums+" vēl nav gatavs attīstīties!", 
+		    		"Pokemonu akadēmija - attīstība", JOptionPane.INFORMATION_MESSAGE, PokemonuAkademija.sp);
 	}
 }
