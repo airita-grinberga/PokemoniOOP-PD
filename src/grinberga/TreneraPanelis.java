@@ -1,15 +1,46 @@
 package grinberga;
 
 import java.util.ArrayList;
-
 import javax.swing.JOptionPane;
 
 public class TreneraPanelis {
+	static Pokemons pokemonaIzvele(ArrayList<Pokemons> pokemoni, Treneris treneris) {
+		String pokemons;
+		Pokemons pok = null;
+		pokemoni = null;
+		pokemoni = treneris.getPokemoni();
+
+		if(pokemoni == null) {
+			JOptionPane.showMessageDialog(null, "Diemžēl Tev nav pokemonu!"
+					+ "\n\n\nSazinies ar direktoru: +371 20000000", 
+	    			"Pokemonu akadēmija - brīdinājums", JOptionPane.WARNING_MESSAGE, PokemonuAkademija.sp);
+			return null;
+		}
+		
+		 String[] pokMas = new String[pokemoni.size()];
+		
+		for (int i=0; i<pokemoni.size(); i++) 
+			pokMas[i] = pokemoni.get(i).getNos();
+		
+		pokemons = (String) JOptionPane.showInputDialog(null, "Izvēlies pokemonu:",
+				"Pokemonu akadēmija - dziedēšana", 
+				JOptionPane.QUESTION_MESSAGE, null, pokMas, pokMas[0]);
+		if (pokemons == null)
+			return null;
+		
+		for (int i=0; i<pokemoni.size(); i++) {
+			if(pokemoni.get(i).getNos().equals(pokemons))
+				pok = pokemoni.get(i);
+		}
+		return pok;
+	}
+	
 	static void izvele(Treneris treneris) {
 		String darbiba;
 		String[] darbibas = {"Apsaktīt savus pokemonus (skolēnus)", "Rīkot treniņcīņu", "Trenēt pokemonu",
 				"Dziedēt pokemonu", "Attīstīt pokemonu", "Atslēgties"};
 		ArrayList<Pokemons> pokemoni = new ArrayList<Pokemons>();
+		
 		do {
 			darbiba = (String) JOptionPane.showInputDialog(null, "Izvēlies darbību:",
 					"Pokemonu akadēmija - trenera panelis", 
@@ -19,42 +50,23 @@ public class TreneraPanelis {
 			
 			switch(darbiba) {
 			case "Apsaktīt savus pokemonus (skolēnus)" :
-				pokemoni = null;
-				pokemoni = treneris.getPokemoni();
-
-				if(pokemoni == null) {
-					JOptionPane.showMessageDialog(null, "Diemžēl Tev nav pokemonu!"
-							+ "\n\n\nSazinies ar direktoru: +371 20000000", 
-			    			"Pokemonu akadēmija - brīdinājums", JOptionPane.WARNING_MESSAGE, PokemonuAkademija.sp);
-					break;
-				}
-				
-				String[] pokMas = new String[pokemoni.size()];
-				
-				for (int i=0; i<pokemoni.size(); i++) 
-					pokMas[i] = pokemoni.get(i).getNos();
-				
-				String pokemons = (String) JOptionPane.showInputDialog(null, "Izvēlies pokemonu:",
-						"Pokemonu akadēmija - pokemonu saraksts", 
-						JOptionPane.QUESTION_MESSAGE, null, pokMas, pokMas[0]);
-				
-				String s = "=====Pokemona informācija=====\n";
-				for (int i=0; i<pokemoni.size(); i++) {
-					if(pokemoni.get(i).getNos().equals(pokemons)) {
-						s += "ID: "+pokemoni.get(i).getID()+
-								"\nNosaukums: "+pokemoni.get(i).getNos()+
-								"\nTips: "+pokemoni.get(i).getTips()+
-								"\nTreneris: "+pokemoni.get(i).getTreneris()+
-								"\nLīmenis: "+pokemoni.get(i).getLimenis()+
-								"\nSākotnējā enerģija: "+pokemoni.get(i).getSakEnergija()+
-								"\nPašreizējā enerģija: "+pokemoni.get(i).getEnergija()+
-								"\nEnerģijas patēriņš: "+pokemoni.get(i).getEnergijasP()+
-								"\nHP: "+pokemoni.get(i).getHP()+
-								"\nXP: "+pokemoni.get(i).getXP()+
-								"\n"+"-".repeat(20)+"\nUNIKĀLAIS INFO"+
-								"\n"+pokemoni.get(i).unikalsInfo();
-					}
-				}
+				Pokemons pok = pokemonaIzvele(pokemoni, treneris);
+				String s = "";
+				if(pok != null)
+					s = "=====Pokemona informācija=====\n"+
+						"ID: "+pok.getID()+
+						"\nNosaukums: "+pok.getNos()+
+						"\nTips: "+pok.getTips()+
+						"\nTreneris: "+pok.getTreneris()+
+						"\nLīmenis: "+pok.getLimenis()+
+						"\nSākotnējā enerģija: "+pok.getSakEnergija()+
+						"\nPašreizējā enerģija: "+pok.getEnergija()+
+						"\nEnerģijas patēriņš: "+pok.getEnergijasP()+
+						//"\nHP: "+pokemoni.get(i).getHP()+ PALIKT ZEM UNIKĀLĀ INFO
+						"\nXP: "+pok.getXP()+
+						"\n"+"-".repeat(20)+"\nUNIKĀLAIS INFO"+
+						"\n"+pok.unikalsInfo();
+						
 				// KATRAM POKEMONAM SAVS GIF
 				JOptionPane.showMessageDialog(null, s, "Pokemonu akadēmija - pokemona info", 
 						JOptionPane.INFORMATION_MESSAGE);
@@ -62,8 +74,12 @@ public class TreneraPanelis {
 			case "Rīkot treniņcīņu" :
 				break;
 			case "Trenēt pokemonu" :
+				pok = pokemonaIzvele(pokemoni, treneris);
 				break;
 			case "Dziedēt pokemonu" :
+				pok = pokemonaIzvele(pokemoni, treneris);
+				if(pok != null)
+					pok.dziedet();
 				break;
 			case "Attīstīt pokemonu" :
 				break;
