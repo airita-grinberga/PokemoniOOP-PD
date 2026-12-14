@@ -57,5 +57,85 @@ public class TrenincinuPanelis extends JFrame {
         atjaunotJoslas(); // sākotnējās HP un enerģijas vērtības
         setVisible(true);
     }
+    
+
+    // POKEMONA INFORMĀCIJAS PANELIS - nosaukums, līmenis, GIF, HP, enerģija
+    private JPanel izveidotPokemonuPaneli(Pokemons p, boolean pirmais) {
+        JPanel panelis = new JPanel(new BorderLayout(5, 5));
+        JLabel nosaukums = new JLabel(p.getNos() + " | Līmenis: " + p.getLimenis(), SwingConstants.CENTER); // nosaukums, līmenis
+        JLabel gif = new JLabel(p.b); // GIF
+        gif.setHorizontalAlignment(SwingConstants.CENTER);
+
+        JProgressBar hp = new JProgressBar(0, Math.max(1, p.getMaxHp())); // HP josla - vērtība atkarīga no tipa un līmeņa
+        hp.setStringPainted(true); // KO NOZĪMĒ?
+
+        JProgressBar en = new JProgressBar(0, Math.max(1, p.getSakEnergija() + p.getLimenis() * 2)); // Enerģijas josla - max vērt. atkarīga mo sākuma enerģijas un pokemona līmeņa
+        en.setStringPainted(true);
+
+        JPanel joslas = new JPanel(new GridLayout(2, 1)); // joslas viena zem otras
+        joslas.add(hp);
+        joslas.add(en);
+
+        // Informācijas izvietošana panelī
+        panelis.add(nosaukums, BorderLayout.NORTH);
+        panelis.add(gif, BorderLayout.CENTER);
+        panelis.add(joslas, BorderLayout.SOUTH);
+
+        // Lai cīņas laikā varētu mainīt joslu vērtības, saglabā atsauces uz atb. joslām
+        if (pirmais == true) {
+            hp1 = hp;
+            en1 = en;
+        } else {
+            hp2 = hp;
+            en2 = en;
+        }
+
+        return panelis;
+    }
+
+
+    // PIEEJAMO DARBĪBU NOTEIKŠANA - katram pokemona tipam savas
+    private String[] iegutDarbibas(Pokemons p) {
+        if (p instanceof ElektriskaisPokemons) 
+            return new String[]{"Zibens trieciens", "Paralizēt", "Pārslodze", "Uzlādēties"};
+
+        if (p instanceof LedusPokemons) 
+            return new String[]{"Ledus trieciens", "Sasaldēt", "Ledus vētra", "Atpūsties"};
+
+        if (p instanceof UdensPokemons) 
+            return new String[]{"Ūdens trieciens", "Dziedēties", "Iegremdēties", "Atpūsties"};
+        
+        return new String[]{"Uguns trieciens","Aizdedzināt","Liesmu eksplozija", "Atpūsties"};
+    }
+
+
+    // DARBĪBU POGU IZVEIDOŠANA
+    private void izveidotPogas() {
+        pogas.removeAll(); // izdzēš iepriekšējās pogas
+        String[] darbibas = iegutDarbibas(pok1); // iegūst trenera pokemona darbības
+
+        for (int i = 0; i < darbibas.length; i++) {
+            final int izv = i;
+            JButton poga = new JButton(darbibas[i]);
+            // KO NOZĪMĒ?
+            poga.addActionListener(e -> speletajaGajiens(izv)); // nospiežot pogu, tiek izpildīts trenera gājiena
+            pogas.add(poga);
+        }
+
+        JButton padoties = new JButton("Padoties"); // iespēja padoties
+        padoties.addActionListener(e -> {
+            if (beigusies || datoraKarta) return; // nevar padoties, ja cīņa ir beigusies vai ir datora gājiens
+            int atbilde = JOptionPane.showConfirmDialog(this, "Vai tiešām vēlies padoties?", 
+            		"Pokemonu akadēmija - treniņcīņa", JOptionPane.YES_NO_OPTION);
+
+            if (atbilde == JOptionPane.YES_OPTION) // apstiprinājuma gadījumā, uzvar dators
+            	beigtCinu(pok2.getNos() + " uzvarēja!");  
+        });
+        pogas.add(padoties);
+        // Atjauno pogu paneļa izkārtojumu un izskatu
+        pogas.revalidate();
+        pogas.repaint();
+    }
+
 
 }
