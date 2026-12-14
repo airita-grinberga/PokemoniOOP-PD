@@ -9,7 +9,7 @@ public class PokemonuAkademija {
 	public static ImageIcon wp = Metodes.iestatitBildi("wavingPikachu.gif");
 	public static ImageIcon cp = Metodes.iestatitBildi("confusedPikachu.gif");
 	public static ImageIcon cp2 = Metodes.iestatitBildi("confusedPokemon2.gif");
-	public static ImageIcon ep = Metodes.iestatitBildi("energeticPikachu.gif");
+	public static ImageIcon ep = Metodes.iestatitBildi("PikachuAttack.gif");
 	public static ImageIcon sp = Metodes.iestatitBildi("sadPikachu.gif");
 	public static ImageIcon hp = Metodes.iestatitBildi("happyPokemon.gif");
 	public static ImageIcon cryp = Metodes.iestatitBildi("cryingPokemon.gif");
