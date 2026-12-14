@@ -21,6 +21,26 @@ public class ElektriskaisPokemons extends Pokemons {
 		hp = 80+(limenis*10); // HP aprēķina formula
 	}
 	
+	public int getZibensSpeks() {
+	    return zibensSpeks;
+	}
+
+	public double getParalizesanasIespeja() {
+	    return paralizesanasIespeja;
+	}
+
+	public int getParslodzesLimenis() {
+	    return parslodzesLimenis;
+	}
+
+	public int getElektribasLadins() {
+	    return elektribasLadins;
+	}
+
+	public int getHp() {
+	    return hp;
+	}
+	
 	@Override
 	public String unikalsInfo() {
 		return "\nHP: "+hp+

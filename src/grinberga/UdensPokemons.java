@@ -21,6 +21,26 @@ public class UdensPokemons extends Pokemons {
 		
 	}
 	
+	public int getUdensSpeks() {
+	    return udensSpeks;
+	}
+
+	public int getDziedesanasSpeks() {
+	    return dziedesanasSpeks;
+	}
+
+	public int getAizsardziba() {
+	    return aizsardziba;
+	}
+
+	public int getIegremdesanasLimenis() {
+	    return iegremdesanasLimenis;
+	}
+
+	public int getHp() {
+	    return hp;
+	}
+	
 	@Override
 	public String unikalsInfo() {
 		return 	"\nHP: "+hp+

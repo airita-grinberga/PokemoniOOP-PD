@@ -21,6 +21,26 @@ public class UgunsPokemons extends Pokemons {
 		hp = 100+(limenis*10); // HP aprēķina formula
 		
 	}
+	
+	public int getUgunsSpeks() {
+	    return ugunsSpeks;
+	}
+
+	public int getLiesmuIntensitate() {
+	    return liesmuIntensitate;
+	}
+
+	public int getKarstumaLimenis() {
+	    return karstumaLimenis;
+	}
+
+	public double getDedzinasanasIespeja() {
+	    return dedzinasanasIespeja;
+	}
+
+	public int getHp() {
+	    return hp;
+	}
 
 	@Override
 	public String unikalsInfo() {

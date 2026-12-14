@@ -22,6 +22,26 @@ public class LedusPokemons extends Pokemons {
 		
 	}	
 	
+	public int getLedusSpeks() {
+	    return ledusSpeks;
+	}
+
+	public int getAukstumaLimenis() {
+	    return aukstumaLimenis;
+	}
+
+	public int getAizsardziba() {
+	    return aizsardziba;
+	}
+
+	public double getSasaldesanasIespeja() {
+	    return sasaldesanasIespeja;
+	}
+
+	public int getHp() {
+	    return hp;
+	}
+	
 	@Override
 	public String unikalsInfo() {
 		return 	"\nHP: "+hp+
