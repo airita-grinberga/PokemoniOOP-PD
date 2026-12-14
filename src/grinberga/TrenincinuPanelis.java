@@ -1,5 +1,6 @@
 package grinberga;
 
+import java.awt.*;
 import java.util.*;
 import javax.swing.*;
 
@@ -21,5 +22,40 @@ public class TrenincinuPanelis extends JFrame {
     private final int[] degsana = new int[2]; // atlikušo degšanas gājienu skaits
     private final int[] degsanasSpeks = new int[2]; // HP daudzums, ko pokemons zaudē degšanas rezultātā
     private final boolean[] iegremdejies = new boolean[2]; // vai pokemons ir iegremdējies ūdenī
+    
+    // KONSTRUKTORS - treniņcīņu logs
+    public TrenincinasLogs(Pokemons pok1, Pokemons pok2) {
+        this.pok1 = pok1;
+        this.pok2 = pok2;
+
+        setTitle("Pokémonu akadēmija - Treniņcīņa");
+        setSize(1000, 700);
+        setLocationRelativeTo(null); // KO NOZĪMĒ?
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE); // aizver tikai cīņas logu
+        setLayout(new BorderLayout(10, 10));
+        JPanel pokemonuPanelis = new JPanel(new GridLayout(1, 2));
+
+        pokemonuPanelis.add(izveidotPokemonuPaneli(pok1, true)); // 1. pokemona informācija
+        pokemonuPanelis.add(izveidotPokemonuPaneli(pok2, false)); // 2. pokemona informācija
+        add(pokemonuPanelis, BorderLayout.CENTER);
+
+        zurnals = new JTextArea(8, 40); // cīņas gājienu tekstuālai atspoguļošanai
+        zurnals.setEditable(false);
+        zurnals.setLineWrap(true);
+        zurnals.setWrapStyleWord(true);
+        
+        zurnals.append("===== TRENIŅCĪŅA =====\n"); // sākotnējā informācija, ko atspoguļo teksta laukā
+        zurnals.append(pok1.getNos() + " VS " + pok2.getNos() + "\n\n");
+
+        pogas = new JPanel(new FlowLayout());
+        JPanel apaksa = new JPanel(new BorderLayout()); // loga apakšdaļa ar darbību pogām
+        apaksa.add(new JScrollPane(zurnals), BorderLayout.CENTER); //teksta lauku var ritināt
+        apaksa.add(pogas, BorderLayout.SOUTH);
+        add(apaksa, BorderLayout.SOUTH);
+
+        izveidotPogas(); // katra pokemona tipa unikālās pogas
+        atjaunotJoslas(); // sākotnējās HP un enerģijas vērtības
+        setVisible(true);
+    }
 
 }
