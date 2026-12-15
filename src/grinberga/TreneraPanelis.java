@@ -64,7 +64,7 @@ public class TreneraPanelis {
 						"\nEnerģijas patēriņš: "+pok.getEnergijasP()+
 						"\nAttīstības līmenis: "+pok.getALimenis()+
 						"\nXP: "+pok.getXP()+
-						"\n"+"-".repeat(20)+"UNIKĀLAIS INFO"+
+						"\n"+"-".repeat(20)+"\nUNIKĀLAIS INFO"+
 						"\n"+pok.unikalsInfo();
 						
 				JOptionPane.showMessageDialog(null, s, "Pokemonu akadēmija - pokemona info", 
