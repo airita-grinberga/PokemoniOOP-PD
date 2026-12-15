@@ -6,7 +6,7 @@ public class LedusPokemons extends Pokemons {
 	private static final long serialVersionUID = -8090247212585783927L;
 	
 	// Ledus pokemona unikālie atribūti
-	private int ledusSpeks, aukstumaLimenis, aizsardziba, hp, MAX_HP = 1110; 
+	private int ledusSpeks, aukstumaLimenis, aizsardziba, hp; 
 	public double sasaldesanasIespeja;
 		
 	public LedusPokemons(String nosaukums, String tips, String treneris, 
@@ -15,7 +15,7 @@ public class LedusPokemons extends Pokemons {
 		this.ledusSpeks = 30;
 		this.sasaldesanasIespeja = 0.25;
 		this.aizsardziba = 90;
-		this.aukstumaLimenis = 0; // NOMAINĪT
+		this.aukstumaLimenis = 2;
 		hp = 110+(limenis*10); // HP aprēķina formula
 		
 	}	
@@ -31,7 +31,7 @@ public class LedusPokemons extends Pokemons {
 	public int getHP() { return hp; }
 	
 	@Override
-	public int getMaxHP() { return MAX_HP; }
+	public int getMaxHP() { return 110+(limenis*10); }
 	
 	@Override
 	public void setHP(int hp) { this.hp=hp; }
@@ -47,13 +47,12 @@ public class LedusPokemons extends Pokemons {
 	
 	@Override
 	public void dziedet() {
-		if(hp == MAX_HP) {
-			// KATRA POKEMONA GIF
+		if(hp == getMaxHP()) {
 		    JOptionPane.showMessageDialog(null,
 		        "Pokemons jau ir pilnībā vesels!", "Pokemonu akadēmija - dziedēšana", 
 		        JOptionPane.INFORMATION_MESSAGE, PokemonuAkademija.hp);
 		} else {
-		    hp = MAX_HP;
+		    hp = getMaxHP();
 		    JOptionPane.showMessageDialog(null,
 		        "Pokemons ir pilnībā dziedēts!", "Pokemonu akadēmija - dziedēšana", 
 		        JOptionPane.INFORMATION_MESSAGE, PokemonuAkademija.hp);
@@ -62,16 +61,15 @@ public class LedusPokemons extends Pokemons {
 	
 	@Override
 	public void trenet(String trenins) {
-		// tiredPikachu.gif
 		if(energija < 10) {
 		    JOptionPane.showMessageDialog(null, "Pokemonam nav pietiekami daudz enerģijas!", "Pokemonu akadēmija - trenēšana", 
-		        JOptionPane.WARNING_MESSAGE);
+		        JOptionPane.WARNING_MESSAGE, PokemonuAkademija.tp);
 		    return;
 		}
 		switch(trenins) {
 		case "Spēka" :
 			xp += 30;
-			energija -= 15;
+			energija -= 10;
 			ledusSpeks += 2;
 			JOptionPane.showMessageDialog(null, "Spēka treniņš izdevies!"+"\nXP: "+xp+
 					"\nEnerģija: "+energija+"\nLedus spēks: "+ledusSpeks, 
@@ -87,7 +85,7 @@ public class LedusPokemons extends Pokemons {
 			break;
 		case "Izturības" :
 			xp += 15;
-			energija -= 5;
+			energija -= 10;
 			hp += 5;
 			JOptionPane.showMessageDialog(null, "Izturības treniņš izdevies!"+"\nXP: "+xp+
 					"\nEnerģija: "+energija+"\nHP: "+hp, 
@@ -115,7 +113,7 @@ public class LedusPokemons extends Pokemons {
 	
 	@Override
 	public void attistit() {
-		if(limenis == 15 && attistibasLimenis == 1) {
+		if(limenis >= 15 && attistibasLimenis == 1) {
 			attistibasLimenis = 2;
 			hp += 20;
 			energija += 10;
@@ -124,7 +122,7 @@ public class LedusPokemons extends Pokemons {
 			aukstumaLimenis += 5;
 			aizsardziba += 10;
 			
-		} else if(limenis == 30 && attistibasLimenis == 2) {
+		} else if(limenis >= 30 && attistibasLimenis == 2) {
 			attistibasLimenis = 3;
 			hp += 20;
 			energija += 10;

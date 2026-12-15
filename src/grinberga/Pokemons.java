@@ -7,9 +7,9 @@ public abstract class Pokemons implements Serializable {
 	private static final long serialVersionUID = -3244452916550137295L;
 	
 	// Atribūti - visiem pokemoniem kopīgi
-	public String nosaukums, tips, treneris;
-	public int limenis, sakumaEnergija, energija, xp, id, energijasPaterins, attistibasLimenis;
-	public ImageIcon b;
+	protected String nosaukums, tips, treneris;
+	protected int limenis, sakumaEnergija, energija, xp, id, energijasPaterins, attistibasLimenis;
+	protected ImageIcon b;
 	
 	// Konstruktors
 	protected Pokemons(String nosaukums, String tips, String treneris, 

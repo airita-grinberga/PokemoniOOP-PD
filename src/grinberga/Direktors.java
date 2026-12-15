@@ -138,6 +138,7 @@ public class Direktors {
 								treneruSaraksts.remove(i);
 								JOptionPane.showMessageDialog(null, "Treneris ar ID: "+idA+" ir dzēsts!", 
 						    			"Pokemonu akadēmija - paziņojums", JOptionPane.INFORMATION_MESSAGE, PokemonuAkademija.sp);
+								Serializacija.Serializet(treneruSaraksts, fNos);
 							}
 				} else 
 					JOptionPane.showMessageDialog(null, "Nav reģistrētu treneru!", 
@@ -145,7 +146,9 @@ public class Direktors {
 				break;
 			case "Pievienot jaunu pokemonu (skolēnu)" :
 				boolean pokA = false;
-				int idPok=0; // NESTRĀDĀ KOREKTI
+				int idPok=0;
+				if(pokemoni.size() != 0)
+					idPok = pokemoni.get(pokemoni.size()-1).getID()+1;
 				// Jaunu pokemonu var pievienot tikai tad, ja ir reģistrēts vismaz 1 treneris
 				if(treneruSaraksts.size() != 0) {
 					String[] treneri = new String[treneruSaraksts.size()];
@@ -285,7 +288,7 @@ public class Direktors {
 					    }
 					}
 					
-					if(pokemoni == null) {
+					if(pokemoni == null || pokemoni.isEmpty()) {
 						JOptionPane.showMessageDialog(null, "Diemžēl šim trenerim nav pokemonu!", 
 				    			"Pokemonu akadēmija - brīdinājums", JOptionPane.WARNING_MESSAGE, PokemonuAkademija.cp);
 						break;

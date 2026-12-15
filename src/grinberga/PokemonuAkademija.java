@@ -13,6 +13,7 @@ public class PokemonuAkademija {
 	public static ImageIcon sp = Metodes.iestatitBildi("sadPikachu.gif");
 	public static ImageIcon hp = Metodes.iestatitBildi("happyPokemon.gif");
 	public static ImageIcon cryp = Metodes.iestatitBildi("cryingPokemon.gif");
+	public static ImageIcon tp = Metodes.iestatitBildi("tiredPikachu.gif");
 
 	public static void main(String[] args) {
 		String[] lietotaji = {"Treneris", "Direktors", "Atcelt"};
@@ -53,9 +54,10 @@ public class PokemonuAkademija {
 							if(treneruSaraksts.get(i).getLvards().equals(lvards) && 
 									treneruSaraksts.get(i).getParole().equals(p)) {
 								t = treneruSaraksts.get(i);
-							}
 								atrasts = true;
-							}
+								break;
+							}	
+						}
 						
 						if (np == 3) {
 							JOptionPane.showMessageDialog(null, "Izskatās, ka neesi reģistrēts Pokemonu akadēmijā!"

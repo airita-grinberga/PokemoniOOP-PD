@@ -6,7 +6,7 @@ public class ElektriskaisPokemons extends Pokemons {
 	private static final long serialVersionUID = 406224831094698245L;
 	
 	// Elektriskā pokemona unikālie atribūti
-	private int zibensSpeks, parslodzesLimenis, elektribasLadins, hp, MAX_HP = 1080;
+	private int zibensSpeks, parslodzesLimenis, elektribasLadins, hp;
 	private double paralizesanasIespeja;
 	
 	public ElektriskaisPokemons(String nosaukums, String tips, String treneris, 
@@ -14,7 +14,7 @@ public class ElektriskaisPokemons extends Pokemons {
 		super(nosaukums, tips, treneris, limenis, id, energijasPaterins, sakumaEnergija);
 		this.zibensSpeks = 35;
 		this.paralizesanasIespeja = 0.25;
-		this.parslodzesLimenis = 20;//NOMAINĪT
+		this.parslodzesLimenis = 1;
 		this.elektribasLadins = 0;
 		hp = 80+(limenis*10); // HP aprēķina formula
 	}
@@ -34,7 +34,7 @@ public class ElektriskaisPokemons extends Pokemons {
 	public int getHP() { return hp; }
 	
 	@Override
-	public int getMaxHP() { return MAX_HP; }
+	public int getMaxHP() { return 80+(limenis*10); }
 	
 	@Override
 	public void setHP(int hp) { this.hp=hp; }
@@ -50,13 +50,12 @@ public class ElektriskaisPokemons extends Pokemons {
 	
 	@Override
 	public void dziedet() {
-		if(hp == MAX_HP) {
-			// KATRA POKEMONA GIF
+		if(hp == getMaxHP()) {
 		    JOptionPane.showMessageDialog(null,
 		        "Pokemons jau ir pilnībā vesels!", "Pokemonu akadēmija - dziedēšana", 
 		        JOptionPane.INFORMATION_MESSAGE, PokemonuAkademija.hp);
 		} else {
-		    hp = MAX_HP;
+		    hp = getMaxHP();
 		    JOptionPane.showMessageDialog(null,
 		        "Pokemons ir pilnībā dziedēts!", "Pokemonu akadēmija - dziedēšana", 
 		        JOptionPane.INFORMATION_MESSAGE, PokemonuAkademija.hp);
@@ -65,16 +64,15 @@ public class ElektriskaisPokemons extends Pokemons {
 	
 	@Override
 	public void trenet(String trenins) {
-		// tiredPikachu.gif
 		if(energija < 10) {
 		    JOptionPane.showMessageDialog(null, "Pokemonam nav pietiekami daudz enerģijas!", "Pokemonu akadēmija - trenēšana", 
-		        JOptionPane.WARNING_MESSAGE);
+		        JOptionPane.WARNING_MESSAGE, PokemonuAkademija.tp);
 		    return;
 		}
 		switch(trenins) {
 		case "Spēka" :
 			xp += 30;
-			energija -= 15;
+			energija -= 10;
 			zibensSpeks += 2;
 			JOptionPane.showMessageDialog(null, "Spēka treniņš izdevies!"+"\nXP: "+xp+
 					"\nEnerģija: "+energija+"\nZibens spēks: "+zibensSpeks, 
@@ -90,7 +88,7 @@ public class ElektriskaisPokemons extends Pokemons {
 			break;
 		case "Izturības" :
 			xp += 15;
-			energija -= 5;
+			energija -= 10;
 			hp += 5;
 			JOptionPane.showMessageDialog(null, "Izturības treniņš izdevies!"+"\nXP: "+xp+
 					"\nEnerģija: "+energija+"\nHP: "+hp, 
@@ -118,7 +116,7 @@ public class ElektriskaisPokemons extends Pokemons {
 	
 	@Override
 	public void attistit() {
-		if(limenis == 15 && attistibasLimenis == 1) {
+		if(limenis >= 15 && attistibasLimenis == 1) {
 			attistibasLimenis = 2;
 			hp += 20;
 			energija += 10;
@@ -127,7 +125,7 @@ public class ElektriskaisPokemons extends Pokemons {
 			parslodzesLimenis += 5;
 			elektribasLadins += 15;
 			
-		} else if(limenis == 30 && attistibasLimenis == 2) {
+		} else if(limenis >= 30 && attistibasLimenis == 2) {
 			attistibasLimenis = 3;
 			hp += 20;
 			energija += 10;
