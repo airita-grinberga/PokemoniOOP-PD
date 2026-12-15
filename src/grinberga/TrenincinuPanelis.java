@@ -214,35 +214,56 @@ public class TrenincinuPanelis extends JDialog {
         timer.start();
     }
 
-    // DATORA GĀJIENA IZPILDE
+ // DATORA GĀJIENA IZPILDE
     private void datoraGajiens() {
-        if (beigusies == true) return;
 
-        // Apstrādā datora pokemona statusa efektus
+        if (beigusies) return;
+
+        // Pārbauda, vai kādam Pokemonam nav beigušies HP
+        if (parbauditBeigas()) return;
+
+        // Pārbauda, vai datoram pietiek resursu
+        if (!pietiekResursu(pok2)) {
+            zurnals.append(pok2.getNos() +
+                " nepietiek resursu, lai turpinātu cīņu!\n");
+
+            beigtCinu(pok1.getNos() + " uzvarēja!");
+            return;
+        }
+
+        // Apstrādā statusa efektus
         if (apstradatStatusu(pok2, 1)) {
+
             if (parbauditBeigas()) return;
 
-            ArrayList<Integer> pieejamas = new ArrayList<>(); // saraksts ar darbībām, kurām pietiek resursu
-            for (int i=0; i<3; i++) // pārbauda visas 3 darbības
-                if (varIzmantot(pok2, i)) 
+            ArrayList<Integer> pieejamas = new ArrayList<>();
+
+            // Atlasa tikai darbības, kurām pietiek resursu
+            for (int i = 0; i < 3; i++) {
+                if (varIzmantot(pok2, i)) {
                     pieejamas.add(i);
-            
-            if (pieejamas.isEmpty()) { // nevar turpināt cīņu
-                zurnals.append(pok2.getNos() + " nepietiek resursu, lai turpinātu cīņu!\n");
-                beigtCinu(pok1.getNos() + " uzvarēja!");
-                return;
+                }
             }
-            int darbiba = pieejamas.get(random.nextInt(pieejamas.size())); // nejauši izvēlas vienu no pieejamajām darbībām 
-            izpilditDarbibu(pok2, pok1, darbiba, 0); // datora pokemona darbība
+
+            // Papildu drošības pārbaude
+            if (!pieejamas.isEmpty()) {
+                int darbiba = pieejamas.get(
+                    random.nextInt(pieejamas.size())
+                );
+
+                izpilditDarbibu(pok2, pok1, darbiba, 0);
+            }
         }
+
+        // Atjauno HP un enerģijas joslas
         atjaunotJoslas();
 
-        if (!parbauditBeigas()) { // ja cīņa turpinās, aktivizē trenera pogas
+        // Ja cīņa nav beigusies, sākas trenera gājiens
+        if (!parbauditBeigas()) {
             datoraKarta = false;
             mainitPogas(true);
         }
     }
-
     // STATUSA EFEKTU APSTRĀDE - atgriež true, ja pokemons drīkst veikt gājienu
     private boolean apstradatStatusu(Pokemons p, int indekss) {
 
@@ -443,11 +464,12 @@ public class TrenincinuPanelis extends JDialog {
 
     // CĪŅAS BEIGU PĀRBAUDE
     private boolean parbauditBeigas() {
-        boolean zaudeja1 = pok1.getHP() <= 0 || !pietiekResursu(pok1);
-        boolean zaudeja2 = pok2.getHP() <= 0 || !pietiekResursu(pok2);
+
+        boolean zaudeja1 = pok1.getHP() <= 0;
+        boolean zaudeja2 = pok2.getHP() <= 0;
 
         if (!zaudeja1 && !zaudeja2)
-            return false; // abi pokemoni var turpināt cīņu
+            return false;
 
         String rezultats;
 

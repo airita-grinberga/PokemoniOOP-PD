@@ -39,6 +39,7 @@ public abstract class Pokemons implements Serializable {
 	public int getSakEnergija() { return sakumaEnergija; }
 	public int getXP() { return xp; }
 	public int getID() { return id; }
+	public ImageIcon getBilde() {return b;}
 	
 	// Set metode
 	public void setEnergija(int energija) {this.energija = energija; }

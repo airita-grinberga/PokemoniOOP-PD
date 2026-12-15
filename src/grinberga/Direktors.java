@@ -245,16 +245,16 @@ public class Direktors {
 					
 					// Pokemona objekta izveide atkarībā no izvēlētā tipa
 					if(tips.equals("Elektriskais")) {
-						pok = new ElektriskaisPokemons(nos, tips, tr, 1, idPok, 20, 100);
+						pok = new ElektriskaisPokemons(nos, tips, tr, 1, idPok, 10, 100);
 						treneris.getPokemoni().add(pok);
 					} else if(tips.equals("Ūdens")) {
-						pok = new UdensPokemons(nos, tips, tr, 1, idPok, 8, 80);
+						pok = new UdensPokemons(nos, tips, tr, 1, idPok, 4, 80);
 						treneris.getPokemoni().add(pok);
 					} else if(tips.equals("Uguns")) {
-						pok = new UgunsPokemons(nos, tips, tr, 1, idPok, 15, 90);
+						pok = new UgunsPokemons(nos, tips, tr, 1, idPok, 8, 90);
 						treneris.getPokemoni().add(pok);
 					} else {
-						pok = new LedusPokemons(nos, tips, tr, 1, idPok, 12, 70);
+						pok = new LedusPokemons(nos, tips, tr, 1, idPok, 6, 70);
 						treneris.getPokemoni().add(pok);
 					}
 					
@@ -308,6 +308,7 @@ public class Direktors {
 					
 					String s = "=====Pokemona informācija=====\n";
 					int idP=0;
+					ImageIcon b = null;
 					for (int i=0; i<pokemoni.size(); i++) {
 						if(pokemoni.get(i).getNos().equals(pokemons)) {
 							s += "ID: "+pokemoni.get(i).getID()+
@@ -318,18 +319,19 @@ public class Direktors {
 									"\nSākotnējā enerģija: "+pokemoni.get(i).getSakEnergija()+
 									"\nPašreizējā enerģija: "+pokemoni.get(i).getEnergija()+
 									"\nEnerģijas patēriņš: "+pokemoni.get(i).getEnergijasP()+
-									"\nAttīstības līmenis: "+pok.getALimenis()+
+									"\nAttīstības līmenis: "+pokemoni.get(i).getALimenis()+
 									"\nXP: "+pokemoni.get(i).getXP()+
 									"\n"+"-".repeat(20)+"\nUNIKĀLAIS INFO"+
 									"\n"+pokemoni.get(i).unikalsInfo();
 							idP = pokemoni.get(i).getID();
+							b = pokemoni.get(i).getBilde();
 						}
 					}
 					
 					Object[] options = {"Labi", "Dzēst", "Atcelt"};
 					int o = JOptionPane.showOptionDialog(null, s, 
 									"Pokemonu akadēmija - pokemona info", JOptionPane.DEFAULT_OPTION, 
-									JOptionPane.QUESTION_MESSAGE, pok.b, options, options[0]);
+									JOptionPane.QUESTION_MESSAGE, b, options, options[0]);
 					if (o == -1 || o == 2 || o == 0)
 						break;
 					if (o == 1) // "Dzēst"

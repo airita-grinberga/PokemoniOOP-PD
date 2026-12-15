@@ -68,7 +68,7 @@ public class TreneraPanelis {
 						"\n"+pok.unikalsInfo();
 						
 				JOptionPane.showMessageDialog(null, s, "Pokemonu akadēmija - pokemona info", 
-						JOptionPane.INFORMATION_MESSAGE, pok.b);
+						JOptionPane.INFORMATION_MESSAGE, pok.getBilde());
 				break;
 			case "Rīkot treniņcīņu" :
 				ArrayList<Pokemons> cinasPokemoni = treneris.getPokemoni();

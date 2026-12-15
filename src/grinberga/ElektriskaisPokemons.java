@@ -15,7 +15,7 @@ public class ElektriskaisPokemons extends Pokemons {
 		this.zibensSpeks = 35;
 		this.paralizesanasIespeja = 0.25;
 		this.parslodzesLimenis = 1;
-		this.elektribasLadins = 0;
+		this.elektribasLadins = 80;
 		hp = 80+(limenis*10); // HP aprēķina formula
 	}
 	
@@ -81,7 +81,7 @@ public class ElektriskaisPokemons extends Pokemons {
 		case "Ātruma" :
 			xp += 20;
 			energija -= 10;
-			elektribasLadins += 5;
+			elektribasLadins += 20;
 			JOptionPane.showMessageDialog(null, "Ātruma treniņš izdevies!"+"\nXP: "+xp+
 					"\nEnerģija: "+energija+"\nElektrības lādiņš: "+elektribasLadins, 
 		    		"Pokemonu akadēmija - trenēšana", JOptionPane.INFORMATION_MESSAGE, PokemonuAkademija.hp);
