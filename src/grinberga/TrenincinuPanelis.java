@@ -257,6 +257,231 @@ public class TrenincinuPanelis extends JFrame {
         }
         return true; // pokemons var veikt darbību, nav bloķēts
     }
+    
+    // POKEMONA IZVĒLĒTĀS DARBĪBAS IZPILDE
+    // uzbrucejs - pokemons, kurš veic darbību
+    // merkis - pokemons, pret kuru tiek veikta darbība
+    // darbiba - izvēlētās darbības indekss
+    // merkaIndekss - mērķa pozīcija statusa efektu masīvos
+    private void izpilditDarbibu(Pokemons uzbrucejs, Pokemons merkis, int darbiba, int merkaIndekss) {
+        String[] nosaukumi = iegutDarbibas(uzbrucejs); //iegūst tipam atbilstošās darbības
+        zurnals.append(uzbrucejs.getNos() + " izmantoja " + nosaukumi[darbiba] + "!\n");
+        uzbrucejs.setEnergija(uzbrucejs.getEnergija() -energijasIzmaksas(uzbrucejs, darbiba)); // atņem nepieciešamo enerģiju
+        
+        int bojajums = 0; // sākotnējais bojājums
+
+
+        // ELEKTRISKAIS
+        if (uzbrucejs instanceof ElektriskaisPokemons) {
+            ElektriskaisPokemons p = (ElektriskaisPokemons) uzbrucejs;
+
+            switch (darbiba) {
+                case 0: // ZIBENS TRIECIENS - bojājums atkarīgs no zibens spēka
+                	bojajums = p.getZibensSpeks();
+                    p.setElektribasLadins(p.getElektribasLadins() - 10); // -10 elektriskais lādiņš
+                    break;
+                case 1: // PARALIZĒJOŠAIS UZBRUKUMS
+                    bojajums = Math.max(1, p.getZibensSpeks() / 2); // puse no zibens bojājumiem
+                    p.setElektribasLadins(p.getElektribasLadins() - 20); // -20 elektriskais lādiņš
+
+                    if (random.nextDouble() < p.getParalizesanasIespeja()) { // vai izdevās nejauša paralizēšana
+                        paralize[merkaIndekss] = 1; // pretinieks izlaiž 1 gājienu
+                        zurnals.append(merkis.getNos() + " tika paralizēts!\n");
+                    }
+                    break;
+                case 2: // PĀRSLODZES UZBRUKUMS
+
+                    // Pārslodzes līmenis palielina bojājumus
+                    bojajums = p.getZibensSpeks() + p.getParslodzesLimenis(); // palielina bojājumus
+                    p.setElektribasLadins(p.getElektribasLadins() - 30); // -30 elektriskais lādiņš
+                    int pasam = Math.max(1, p.getParslodzesLimenis() / 4); // pārslodze nodar bojājumu arī uzbrucējam
+                    uzbrucejs.setHp(uzbrucejs.getHp() - pasam);
+                    zurnals.append(uzbrucejs.getNos() +" pārslodzes dēļ zaudēja " + pasam + " HP!\n");
+                    break;
+                case 3: // UZLĀDĒŠANĀS
+                    p.setElektribasLadins(p.getElektribasLadins() + 25); // +25 elektriskais lādiņš
+                    atjaunotEnergiju(p, 15); // +15 enerģija
+                    break;
+            }
+        }
+
+        // LEDUS
+        else if (uzbrucejs instanceof LedusPokemons) {
+            LedusPokemons p = (LedusPokemons) uzbrucejs;
+            switch (darbiba) {
+                case 0: // LEDUS TRIECIENS - bojājums atkarīgs no ledus spēka
+                    bojajums = p.getLedusSpeks();
+                    break;
+                case 1: // SASALDĒŠANAS UZBRUKUMS
+                    bojajums = Math.max(1, p.getLedusSpeks() / 2); // puse no ledus bojājumiem
+                    double iespeja = Math.min(0.75, p.getSasaldesanasIespeja() + p.getAukstumaLimenis() * 0.001); // aukstuma līmenis palielina sasaldēšanas iespēju, max - 75%
+                    if (random.nextDouble() < iespeja) { // vai pretinieks tiek sasaldēts
+                        sasalums[merkaIndekss] = 1; // pretinieks izlaiž 1 gājienu
+                        zurnals.append(merkis.getNos() + " tika sasaldēts!\n");
+                    }
+                    break;
+                case 2: // LEDUS VĒTRA
+                    bojajums = p.getLedusSpeks() + p.getAukstumaLimenis() / 2; // aukstuma līmenis palielina uzbrukuma bojājumu
+                    break;
+                
+                case 3: // ATPŪTA
+                    atjaunotEnergiju(p, 25); // +25 enerģija
+                    break;
+            }
+        }
+
+        // ŪDENS
+        else if (uzbrucejs instanceof UdensPokemons) {
+            UdensPokemons p = (UdensPokemons) uzbrucejs;
+            switch (darbiba) {
+                case 0: // ŪDENS TRIECIENS - bojājums atkarīgs no ūdens spēka
+                    bojajums = p.getUdensSpeks();
+                    break;
+                case 1: // DZIEDĒŠANĀS
+                    int pirms = p.getHp();                   
+                    p.setHp(p.getHp() + p.getDziedesanasSpeks()); // atjauno HP atbilstoši dziedēšanas spēkam
+                    zurnals.append(p.getNos() + " atjaunoja " + (p.getHp() - pirms) + " HP!\n");
+                    break;
+                case 2: // IEGREMDĒŠANĀS
+                    int savsIndekss = merkaIndekss == 0 ? 1 : 0; // pokemona indekss
+                    iegremdejies[savsIndekss] = true; // aktivizē iespēju izvairīties no nākamā uzbrukuma
+                    zurnals.append(p.getNos() + " iegremdējās ūdenī!\n");
+                    break;
+                case 3: // ATPŪTA
+                    atjaunotEnergiju(p, 25); // +25 enerģija
+                    break;
+            }
+        }
+
+        // UGUNS
+        else if (uzbrucejs instanceof UgunsPokemons) {
+            UgunsPokemons p = (UgunsPokemons) uzbrucejs;
+            switch (darbiba) {
+
+                
+                case 0: // UGUNS TRIECIENS - bojājums atkarīgs no uguns spēka
+                    bojajums = p.getUgunsSpeks();
+                    break;
+                case 1: // DEDZINOŠAIS UZBRUKUMS
+                    bojajums = Math.max(1, p.getUgunsSpeks() / 2); // puse no uguns spēka bojājuma
+                    if (random.nextDouble() < p.getDedzinasanasIespeja()) { // pārbauda aizdedzināšanas iespēju
+                        degsana[merkaIndekss] = 3; // pretinieks deg 3 gājienus
+                        degsanasSpeks[merkaIndekss] = Math.max(1, p.getKarstumaLimenis() / 5); // karstuma līmenis nosaka degšanas bojājumu
+                        zurnals.append(merkis.getNos() + " aizdegās!\n");
+                    }
+                    break;        
+                case 2: // LIESMU EKSPLOZIJA
+                    bojajums = p.getUgunsSpeks() + p.getLiesmuIntensitate(); // liesmu intensitāte palielina uzbrukuma spēku
+                    break;
+                case 3: // ATPŪTA
+                    atjaunotEnergiju(p, 25); // +25 enerģija
+                    break;
+            }
+        }
+
+        if (bojajums > 0)  // ja tika nodarīts bojājums, aprēķina faktisko HP zudumu
+            nodaritBojajumu(merkis, bojajums, merkaIndekss);
+        zurnals.append("\n");
+    }
+
+
+    // BOJĀJUMU APRĒĶINĀŠANA - ņem vērā iegremdēšanos un aizsardzību
+    private void nodaritBojajumu(Pokemons merkis, int bojajums, int indekss) {
+
+        // vai ir iegremdējies
+        if (iegremdejies[indekss]) {
+            iegremdejies[indekss] = false; // iegremdēties var tikai uz vienu uzbrukumu
+
+            if (merkis instanceof UdensPokemons) {
+                UdensPokemons p = (UdensPokemons) merkis;
+                int iespeja = Math.min(75, p.getIegremdesanasLimenis()); //iegremdēšanās līmenis nosaka izveirīšanās iespēju, max - 75%
+                if (random.nextInt(100) < iespeja) { // nejauša izdevusies izvairīšanās
+                    zurnals.append(merkis.getNos() + " izvairījās no uzbrukuma!\n");
+                    return; // ja izdodas, netiek nodarīti bojājumi
+                }
+            }
+        }
+        
+        // aizsardzības aprēķins
+        int aizsardziba = 0;
+        if (merkis instanceof LedusPokemons) {
+            aizsardziba = ((LedusPokemons) merkis).getAizsardziba();
+            
+        if (merkis instanceof UdensPokemons) 
+            aizsardziba = ((UdensPokemons) merkis).getAizsardziba();
+        
+
+        int faktiskaisBojajums = Math.max(1, bojajums - aizsardziba / 4); // aizsardzība samazina bojājumus, min bojājums - 1 HP
+        int pirms = merkis.getHp(); // HP pirms uzbrukuma
+        merkis.setHp(merkis.getHp() - faktiskaisBojajums); // samazina pretinieka HP
+        int zaudets = pirms - merkis.getHp(); // faktiski zaudētais HP daudzums
+        zurnals.append(merkis.getNos() + " zaudēja " + zaudets + " HP!\n"); // rezultāts cīņas teksta laukā
+    }
+
+
+    // ENERĢIJAS ATJAUNOŠANA - nevar pārsniegt aprēķināto max enerģiju
+    private void atjaunotEnergiju(Pokemons p, int daudzums) {
+        int maksimums = p.getSakEnergija() + p.getLimenis() * 2; // max enerģija
+        p.setEnergija(Math.min(maksimums, p.getEnergija() + daudzums)); // atjauno enerģiju, nepārsniedzot max
+    }
+
+
+    // HP UN ENERĢIJAS JOSLU ATJAUNOŠANA
+    private void atjaunotJoslas() {
+        // Atjauno HP joslu vērtības
+        hp1.setValue(pok1.getHp());
+        hp2.setValue(pok2.getHp());
+
+        // Atjauno enerģijas joslu vērtības
+        en1.setValue(pok1.getEnergija());
+        en2.setValue(pok2.getEnergija());
+
+        // Parāda pašreizējo un maksimālo HP
+        hp1.setString("HP: " + pok1.getHp() + "/" + pok1.getMaxHp());
+        hp2.setString("HP: " + pok2.getHp() + "/" + pok2.getMaxHp());
+
+        // Parāda pašreizējo enerģiju
+        en1.setString("Enerģija: " + pok1.getEnergija());
+        en2.setString("Enerģija: " + pok2.getEnergija());
+
+        zurnals.setCaretPosition(zurnals.getDocument().getLength()); // Automātiski ritina teksta lauku līdz jaunākajam ierakstam
+    }
+
+
+    // DARBĪBU POGU AKTIVIZĒŠANA VAI BLOĶĒŠANA
+    private void mainitPogas(boolean aktivs) {
+        for (Component c : pogas.getComponents()) // maina visu pogu pieejamību
+            c.setEnabled(aktivs);
+    }
+
+
+    // CĪŅAS BEIGU PĀRBAUDE
+    private boolean parbauditBeigas() {
+        if (pok1.getHp() <= 0 && pok2.getHp() <= 0) { // vai abi pokemoni ir zaudējuši visus HP
+            beigtCinu("Neizšķirts!");
+            return true;
+        } else if (pok1.getHp() <= 0) {// vai trenera pokemons ir zaudējis
+            beigtCinu(pok2.getNos() + " uzvarēja!");
+            return true;
+        } else if (pok2.getHp() <= 0) { // vai datora pokemons ir zaudējis
+            beigtCinu(pok1.getNos() + " uzvarēja!");
+            return true;
+        }
+        return false; // cīņa turpinās
+    }
+
+
+    // CĪŅAS PABEIGŠANA
+    private void beigtCinu(String rezultats) {
+        if (beigusies == true) return;
+        beigusies = true;
+        mainitPogas(false);
+        zurnals.append("\n===== CĪŅA BEIGUSIES =====\n"); // cīņas rezultāts teksta laukā
+        zurnals.append(rezultats + "\n");
+        // KAUT KĀDS GIF
+        JOptionPane.showMessageDialog(this, rezultats, "Pokemonu akadēmjia - rezultāts", JOptionPane.INFORMATION_MESSAGE);
+    }
+
 
 
 }
