@@ -6,10 +6,8 @@ public class LedusPokemons extends Pokemons {
 	private static final long serialVersionUID = -8090247212585783927L;
 	
 	// Ledus pokemona unikālie atribūti
-	private int ledusSpeks, aukstumaLimenis, aizsardziba, hp; 
+	private int ledusSpeks, aukstumaLimenis, aizsardziba, hp, MAX_HP = 1110; 
 	public double sasaldesanasIespeja;
-	
-	public static final int MAX_HP = 1110;
 		
 	public LedusPokemons(String nosaukums, String tips, String treneris, 
 			int limenis, int id, int energijasPaterins, int sakumaEnergija) {
@@ -22,25 +20,21 @@ public class LedusPokemons extends Pokemons {
 		
 	}	
 	
-	public int getLedusSpeks() {
-	    return ledusSpeks;
-	}
+	// Metodes
+	public int getLedusSpeks() { return ledusSpeks; }
+	public int getAukstumaLimenis() { return aukstumaLimenis; }
+	public int getAizsardziba() { return aizsardziba; }
+	public double getSasaldesanasIespeja() { return sasaldesanasIespeja; }
 
-	public int getAukstumaLimenis() {
-	    return aukstumaLimenis;
-	}
-
-	public int getAizsardziba() {
-	    return aizsardziba;
-	}
-
-	public double getSasaldesanasIespeja() {
-	    return sasaldesanasIespeja;
-	}
-
-	public int getHp() {
-	    return hp;
-	}
+	// Abstraktās metodes
+	@Override
+	public int getHP() { return hp; }
+	
+	@Override
+	public int getMaxHP() { return MAX_HP; }
+	
+	@Override
+	public void setHP(int hp) { this.hp=hp; }
 	
 	@Override
 	public String unikalsInfo() {

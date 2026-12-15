@@ -71,7 +71,23 @@ public class TreneraPanelis {
 						JOptionPane.INFORMATION_MESSAGE, pok.b);
 				break;
 			case "Rīkot treniņcīņu" :
-				break;
+				ArrayList<Pokemons> cinasPokemoni = treneris.getPokemoni();
+			    if (cinasPokemoni == null || cinasPokemoni.size() < 2) {
+			        JOptionPane.showMessageDialog(null, "Treniņcīņai nepieciešami vismaz 2 pokemoni!", 
+			        		"Pokemonu akadēmija - brīdinājums", JOptionPane.WARNING_MESSAGE, PokemonuAkademija.cp);
+			        break;
+			    }
+			    Pokemons pok1 = pokemonaIzvele(cinasPokemoni, treneris);
+			    if (pok1 == null) break;
+			    Pokemons pok2 = pokemonaIzvele(cinasPokemoni, treneris);
+			    if (pok2 == null) break;
+			    if (pok1 == pok2) {
+			        JOptionPane.showMessageDialog(null, "Pokemons nevar cīnīties pats pret sevi!",
+			        		"Pokemonu akadēmija - brīdinājums", JOptionPane.WARNING_MESSAGE, PokemonuAkademija.cp);
+			        break;
+			    }
+			    new TrenincinuPanelis(pok1, pok2);
+			    break;
 			case "Trenēt pokemonu" :
 				pok = pokemonaIzvele(pokemoni, treneris);
 				if(pok != null) {
@@ -100,7 +116,5 @@ public class TreneraPanelis {
 				break;
 			}
 		} while(!darbiba.equals("Atslēgties"));
-		
 	}
-
 }

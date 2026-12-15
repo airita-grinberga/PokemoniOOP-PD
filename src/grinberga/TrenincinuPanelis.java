@@ -4,8 +4,9 @@ import java.awt.*;
 import java.util.*;
 import javax.swing.*;
 
-// PASKAIDROT EXTEND
+// TrenincinuPanelis manto JFrame, lai pie katras metodes ko izsauc uz šo logu (piem., setSize), nevajadzētu klāt rakstīt logs.setSize
 public class TrenincinuPanelis extends JFrame {
+	private static final long serialVersionUID = -3332928710231473890L;
 	private final Pokemons pok1, pok2; // pok1 - trenera kontrolē, pok2 - datora kontrolē
     private final Random random = new Random();
 
@@ -24,7 +25,7 @@ public class TrenincinuPanelis extends JFrame {
     private final boolean[] iegremdejies = new boolean[2]; // vai pokemons ir iegremdējies ūdenī
     
     // KONSTRUKTORS - treniņcīņu logs
-    public TrenincinasLogs(Pokemons pok1, Pokemons pok2) {
+    public TrenincinuPanelis(Pokemons pok1, Pokemons pok2) {
         this.pok1 = pok1;
         this.pok2 = pok2;
 
@@ -57,7 +58,6 @@ public class TrenincinuPanelis extends JFrame {
         atjaunotJoslas(); // sākotnējās HP un enerģijas vērtības
         setVisible(true);
     }
-    
 
     // POKEMONA INFORMĀCIJAS PANELIS - nosaukums, līmenis, GIF, HP, enerģija
     private JPanel izveidotPokemonuPaneli(Pokemons p, boolean pirmais) {
@@ -66,8 +66,8 @@ public class TrenincinuPanelis extends JFrame {
         JLabel gif = new JLabel(p.b); // GIF
         gif.setHorizontalAlignment(SwingConstants.CENTER);
 
-        JProgressBar hp = new JProgressBar(0, Math.max(1, p.getMaxHp())); // HP josla - vērtība atkarīga no tipa un līmeņa
-        hp.setStringPainted(true); // KO NOZĪMĒ?
+        JProgressBar hp = new JProgressBar(0, Math.max(1, p.getMaxHP())); // HP josla - vērtība atkarīga no tipa un līmeņa
+        hp.setStringPainted(true); // attēlo joslas tekstu
 
         JProgressBar en = new JProgressBar(0, Math.max(1, p.getSakEnergija() + p.getLimenis() * 2)); // Enerģijas josla - max vērt. atkarīga mo sākuma enerģijas un pokemona līmeņa
         en.setStringPainted(true);
@@ -89,10 +89,8 @@ public class TrenincinuPanelis extends JFrame {
             hp2 = hp;
             en2 = en;
         }
-
         return panelis;
     }
-
 
     // PIEEJAMO DARBĪBU NOTEIKŠANA - katram pokemona tipam savas
     private String[] iegutDarbibas(Pokemons p) {
@@ -108,7 +106,6 @@ public class TrenincinuPanelis extends JFrame {
         return new String[]{"Uguns trieciens","Aizdedzināt","Liesmu eksplozija", "Atpūsties"};
     }
 
-
     // DARBĪBU POGU IZVEIDOŠANA
     private void izveidotPogas() {
         pogas.removeAll(); // izdzēš iepriekšējās pogas
@@ -117,7 +114,8 @@ public class TrenincinuPanelis extends JFrame {
         for (int i = 0; i < darbibas.length; i++) {
             final int izv = i;
             JButton poga = new JButton(darbibas[i]);
-            // KO NOZĪMĒ?
+            
+            // pievieno notikuma apstrādātāju, kas izsauc attiecīgo metodi
             poga.addActionListener(e -> speletajaGajiens(izv)); // nospiežot pogu, tiek izpildīts trenera gājiena
             pogas.add(poga);
         }
@@ -151,7 +149,6 @@ public class TrenincinuPanelis extends JFrame {
         }
     }
 
-
     // PĀRBAUDE, VAI POKEMONS VAR VEIKT DARBĪBU
     private boolean varIzmantot(Pokemons p, int darbiba) {
         if (p.getEnergija() < energijasIzmaksas(p, darbiba)) // vai pietiek enerģija
@@ -165,7 +162,6 @@ public class TrenincinuPanelis extends JFrame {
         }
         return true;
     }
-
 
     // TRENERA GĀJIENS
     private void speletajaGajiens(int darbiba) {
@@ -191,7 +187,7 @@ public class TrenincinuPanelis extends JFrame {
         if (parbauditBeigas()) return; // vai cīņa nav beigusies
 
         // Pēc 1 sekundes dators veic gājienu - Timer neaptur Swing grafiskās saskarnes darbību
-        Timer timer = new Timer(1000, e -> {
+        javax.swing.Timer timer = new javax.swing.Timer(1000, e -> { // jānorāda, kurš timer ir jāieimportē, savādāk error
             if (!isDisplayable() || beigusies) return;
             datoraGajiens();
         });
@@ -200,7 +196,6 @@ public class TrenincinuPanelis extends JFrame {
         timer.setRepeats(false);
         timer.start();
     }
-
 
     // DATORA GĀJIENA IZPILDE
     private void datoraGajiens() {
@@ -228,19 +223,18 @@ public class TrenincinuPanelis extends JFrame {
         }
     }
 
-
     // STATUSA EFEKTU APSTRĀDE - atgriež true, ja pokemons drīkst veikt gājienu
     private boolean apstradatStatusu(Pokemons p, int indekss) {
 
         // DEGŠANA - pokemons zaudē HP
         if (degsana[indekss] > 0) {
-            p.setHp(p.getHp() - degsanasSpeks[indekss]);
+            p.setHP(p.getHP() - degsanasSpeks[indekss]);
             zurnals.append(p.getNos() + " deg un zaudē " + degsanasSpeks[indekss] + " HP!\n");
             degsana[indekss]--; // samazina atlikušo degšanas gājienu skaitu 
         }
         atjaunotJoslas();
 
-        if (p.getHp() <= 0) return false; // ja HP <= 0, pokemons ir zaudējis
+        if (p.getHP() <= 0) return false; // ja HP <= 0, pokemons ir zaudējis
 
         // SASALDĒŠANA - pokemons izlaiž gājienu
         if (sasalums[indekss] > 0) {
@@ -270,7 +264,6 @@ public class TrenincinuPanelis extends JFrame {
         
         int bojajums = 0; // sākotnējais bojājums
 
-
         // ELEKTRISKAIS
         if (uzbrucejs instanceof ElektriskaisPokemons) {
             ElektriskaisPokemons p = (ElektriskaisPokemons) uzbrucejs;
@@ -295,7 +288,7 @@ public class TrenincinuPanelis extends JFrame {
                     bojajums = p.getZibensSpeks() + p.getParslodzesLimenis(); // palielina bojājumus
                     p.setElektribasLadins(p.getElektribasLadins() - 30); // -30 elektriskais lādiņš
                     int pasam = Math.max(1, p.getParslodzesLimenis() / 4); // pārslodze nodar bojājumu arī uzbrucējam
-                    uzbrucejs.setHp(uzbrucejs.getHp() - pasam);
+                    uzbrucejs.setHP(uzbrucejs.getHP() - pasam);
                     zurnals.append(uzbrucejs.getNos() +" pārslodzes dēļ zaudēja " + pasam + " HP!\n");
                     break;
                 case 3: // UZLĀDĒŠANĀS
@@ -338,9 +331,9 @@ public class TrenincinuPanelis extends JFrame {
                     bojajums = p.getUdensSpeks();
                     break;
                 case 1: // DZIEDĒŠANĀS
-                    int pirms = p.getHp();                   
-                    p.setHp(p.getHp() + p.getDziedesanasSpeks()); // atjauno HP atbilstoši dziedēšanas spēkam
-                    zurnals.append(p.getNos() + " atjaunoja " + (p.getHp() - pirms) + " HP!\n");
+                    int pirms = p.getHP();                   
+                    p.setHP(p.getHP() + p.getDziedesanasSpeks()); // atjauno HP atbilstoši dziedēšanas spēkam
+                    zurnals.append(p.getNos() + " atjaunoja " + (p.getHP() - pirms) + " HP!\n");
                     break;
                 case 2: // IEGREMDĒŠANĀS
                     int savsIndekss = merkaIndekss == 0 ? 1 : 0; // pokemona indekss
@@ -357,8 +350,6 @@ public class TrenincinuPanelis extends JFrame {
         else if (uzbrucejs instanceof UgunsPokemons) {
             UgunsPokemons p = (UgunsPokemons) uzbrucejs;
             switch (darbiba) {
-
-                
                 case 0: // UGUNS TRIECIENS - bojājums atkarīgs no uguns spēka
                     bojajums = p.getUgunsSpeks();
                     break;
@@ -383,7 +374,6 @@ public class TrenincinuPanelis extends JFrame {
             nodaritBojajumu(merkis, bojajums, merkaIndekss);
         zurnals.append("\n");
     }
-
 
     // BOJĀJUMU APRĒĶINĀŠANA - ņem vērā iegremdēšanos un aizsardzību
     private void nodaritBojajumu(Pokemons merkis, int bojajums, int indekss) {
@@ -412,12 +402,12 @@ public class TrenincinuPanelis extends JFrame {
         
 
         int faktiskaisBojajums = Math.max(1, bojajums - aizsardziba / 4); // aizsardzība samazina bojājumus, min bojājums - 1 HP
-        int pirms = merkis.getHp(); // HP pirms uzbrukuma
-        merkis.setHp(merkis.getHp() - faktiskaisBojajums); // samazina pretinieka HP
-        int zaudets = pirms - merkis.getHp(); // faktiski zaudētais HP daudzums
-        zurnals.append(merkis.getNos() + " zaudēja " + zaudets + " HP!\n"); // rezultāts cīņas teksta laukā
+        int pirms = merkis.getHP(); // HP pirms uzbrukuma
+        merkis.setHP(merkis.getHP() - faktiskaisBojajums); // samazina pretinieka HP
+        int zaudets = pirms - merkis.getHP(); // faktiski zaudētais HP daudzums
+        zurnals.append(merkis.getNos() + " zaudēja " + zaudets + " HP!\n");
+        }// rezultāts cīņas teksta laukā
     }
-
 
     // ENERĢIJAS ATJAUNOŠANA - nevar pārsniegt aprēķināto max enerģiju
     private void atjaunotEnergiju(Pokemons p, int daudzums) {
@@ -425,20 +415,19 @@ public class TrenincinuPanelis extends JFrame {
         p.setEnergija(Math.min(maksimums, p.getEnergija() + daudzums)); // atjauno enerģiju, nepārsniedzot max
     }
 
-
     // HP UN ENERĢIJAS JOSLU ATJAUNOŠANA
     private void atjaunotJoslas() {
         // Atjauno HP joslu vērtības
-        hp1.setValue(pok1.getHp());
-        hp2.setValue(pok2.getHp());
+        hp1.setValue(pok1.getHP());
+        hp2.setValue(pok2.getHP());
 
         // Atjauno enerģijas joslu vērtības
         en1.setValue(pok1.getEnergija());
         en2.setValue(pok2.getEnergija());
 
         // Parāda pašreizējo un maksimālo HP
-        hp1.setString("HP: " + pok1.getHp() + "/" + pok1.getMaxHp());
-        hp2.setString("HP: " + pok2.getHp() + "/" + pok2.getMaxHp());
+        hp1.setString("HP: " + pok1.getHP() + "/" + pok1.getMaxHP());
+        hp2.setString("HP: " + pok2.getHP() + "/" + pok2.getMaxHP());
 
         // Parāda pašreizējo enerģiju
         en1.setString("Enerģija: " + pok1.getEnergija());
@@ -447,29 +436,26 @@ public class TrenincinuPanelis extends JFrame {
         zurnals.setCaretPosition(zurnals.getDocument().getLength()); // Automātiski ritina teksta lauku līdz jaunākajam ierakstam
     }
 
-
     // DARBĪBU POGU AKTIVIZĒŠANA VAI BLOĶĒŠANA
     private void mainitPogas(boolean aktivs) {
         for (Component c : pogas.getComponents()) // maina visu pogu pieejamību
             c.setEnabled(aktivs);
     }
 
-
     // CĪŅAS BEIGU PĀRBAUDE
     private boolean parbauditBeigas() {
-        if (pok1.getHp() <= 0 && pok2.getHp() <= 0) { // vai abi pokemoni ir zaudējuši visus HP
+        if (pok1.getHP() <= 0 && pok2.getHP() <= 0) { // vai abi pokemoni ir zaudējuši visus HP
             beigtCinu("Neizšķirts!");
             return true;
-        } else if (pok1.getHp() <= 0) {// vai trenera pokemons ir zaudējis
+        } else if (pok1.getHP() <= 0) {// vai trenera pokemons ir zaudējis
             beigtCinu(pok2.getNos() + " uzvarēja!");
             return true;
-        } else if (pok2.getHp() <= 0) { // vai datora pokemons ir zaudējis
+        } else if (pok2.getHP() <= 0) { // vai datora pokemons ir zaudējis
             beigtCinu(pok1.getNos() + " uzvarēja!");
             return true;
         }
         return false; // cīņa turpinās
     }
-
 
     // CĪŅAS PABEIGŠANA
     private void beigtCinu(String rezultats) {
@@ -481,7 +467,4 @@ public class TrenincinuPanelis extends JFrame {
         // KAUT KĀDS GIF
         JOptionPane.showMessageDialog(this, rezultats, "Pokemonu akadēmjia - rezultāts", JOptionPane.INFORMATION_MESSAGE);
     }
-
-
-
 }

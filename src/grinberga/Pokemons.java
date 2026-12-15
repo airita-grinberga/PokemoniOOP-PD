@@ -40,9 +40,15 @@ public abstract class Pokemons implements Serializable {
 	public int getXP() { return xp; }
 	public int getID() { return id; }
 	
-	// Metodes
+	// Set metode
+	public void setEnergija(int energija) {this.energija = energija; }
+	
+	// Abstraktās metodes
 	public abstract String unikalsInfo();
 	public abstract void dziedet();
 	public abstract void trenet(String trenins);
 	public abstract void attistit();
+	public abstract int getHP();
+	public abstract void setHP(int hp);
+	public abstract int getMaxHP();
 }

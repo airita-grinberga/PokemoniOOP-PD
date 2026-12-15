@@ -6,10 +6,8 @@ public class ElektriskaisPokemons extends Pokemons {
 	private static final long serialVersionUID = 406224831094698245L;
 	
 	// Elektriskā pokemona unikālie atribūti
-	private int zibensSpeks, parslodzesLimenis, elektribasLadins, hp;
+	private int zibensSpeks, parslodzesLimenis, elektribasLadins, hp, MAX_HP = 1080;
 	private double paralizesanasIespeja;
-	
-	public static final int MAX_HP = 1080;
 	
 	public ElektriskaisPokemons(String nosaukums, String tips, String treneris, 
 			int limenis, int id, int energijasPaterins, int sakumaEnergija) {
@@ -21,25 +19,25 @@ public class ElektriskaisPokemons extends Pokemons {
 		hp = 80+(limenis*10); // HP aprēķina formula
 	}
 	
-	public int getZibensSpeks() {
-	    return zibensSpeks;
+	// Metodes
+	public int getZibensSpeks() { return zibensSpeks; }
+	public double getParalizesanasIespeja() { return paralizesanasIespeja;}
+	public int getParslodzesLimenis() { return parslodzesLimenis; }
+	public int getElektribasLadins() { return elektribasLadins;}
+	
+	public void setElektribasLadins(int elektribasLadins) {
+		this.elektribasLadins = elektribasLadins;
 	}
-
-	public double getParalizesanasIespeja() {
-	    return paralizesanasIespeja;
-	}
-
-	public int getParslodzesLimenis() {
-	    return parslodzesLimenis;
-	}
-
-	public int getElektribasLadins() {
-	    return elektribasLadins;
-	}
-
-	public int getHp() {
-	    return hp;
-	}
+	
+	// Abstraktās metodes
+	@Override
+	public int getHP() { return hp; }
+	
+	@Override
+	public int getMaxHP() { return MAX_HP; }
+	
+	@Override
+	public void setHP(int hp) { this.hp=hp; }
 	
 	@Override
 	public String unikalsInfo() {

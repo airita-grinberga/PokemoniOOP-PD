@@ -6,9 +6,7 @@ public class UdensPokemons extends Pokemons {
 	private static final long serialVersionUID = 5371335530561536193L;
 	
 	// Ūdens pokemona unikālie atribūti
-	private int udensSpeks, dziedesanasSpeks, aizsardziba, iegremdesanasLimenis, hp; 
-	
-	public static final int MAX_HP = 1120;
+	private int udensSpeks, dziedesanasSpeks, aizsardziba, iegremdesanasLimenis, hp, MAX_HP = 1120; 
 		
 	public UdensPokemons(String nosaukums, String tips, String treneris, 
 			int limenis, int id, int energijasPaterins, int sakumaEnergija) {
@@ -21,24 +19,22 @@ public class UdensPokemons extends Pokemons {
 		
 	}
 	
-	public int getUdensSpeks() {
-	    return udensSpeks;
-	}
+	// Metodes
+	public int getUdensSpeks() { return udensSpeks;}
+	public int getDziedesanasSpeks() { return dziedesanasSpeks; }
+	public int getAizsardziba() { return aizsardziba; }
+	public int getIegremdesanasLimenis() { return iegremdesanasLimenis; }
 
-	public int getDziedesanasSpeks() {
-	    return dziedesanasSpeks;
-	}
-
-	public int getAizsardziba() {
-	    return aizsardziba;
-	}
-
-	public int getIegremdesanasLimenis() {
-	    return iegremdesanasLimenis;
-	}
-
-	public int getHp() {
-	    return hp;
+	// Abstraktās metodes
+	@Override
+	public int getHP() { return hp; }
+	
+	@Override
+	public int getMaxHP() { return MAX_HP; }
+	
+	@Override
+	public void setHP(int hp) {
+		this.hp=hp;
 	}
 	
 	@Override
