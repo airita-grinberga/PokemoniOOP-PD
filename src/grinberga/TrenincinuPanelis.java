@@ -4,7 +4,7 @@ import java.awt.*;
 import java.util.*;
 import javax.swing.*;
 
-// TrenincinuPanelis manto JFrame, lai pie katras metodes ko izsauc uz šo logu (piem., setSize), nevajadzētu klāt rakstīt logs.setSize
+// TrenincinuPanelis manto JDialog, lai pie katras metodes ko izsauc uz šo logu (piem., setSize), nevajadzētu klāt rakstīt logs.setSize
 public class TrenincinuPanelis extends JDialog {
 	private static final long serialVersionUID = -3332928710231473890L;
 	private final Pokemons pok1, pok2; // pok1 - trenera kontrolē, pok2 - datora kontrolē
@@ -214,56 +214,37 @@ public class TrenincinuPanelis extends JDialog {
         timer.start();
     }
 
- // DATORA GĀJIENA IZPILDE
+    // DATORA GĀJIENA IZPILDE
     private void datoraGajiens() {
-
         if (beigusies) return;
-
-        // Pārbauda, vai kādam Pokemonam nav beigušies HP
-        if (parbauditBeigas()) return;
-
-        // Pārbauda, vai datoram pietiek resursu
-        if (!pietiekResursu(pok2)) {
-            zurnals.append(pok2.getNos() +
-                " nepietiek resursu, lai turpinātu cīņu!\n");
-
+        if (parbauditBeigas()) return; // vai kādam Pokemonam nav beigušies HP
+        if (!pietiekResursu(pok2)) { // vai datoram pietiek resursu
+            zurnals.append(pok2.getNos() + " nepietiek resursu, lai turpinātu cīņu!\n");
             beigtCinu(pok1.getNos() + " uzvarēja!");
             return;
         }
-
-        // Apstrādā statusa efektus
-        if (apstradatStatusu(pok2, 1)) {
-
+        
+        if (apstradatStatusu(pok2, 1)) { // Apstrādā statusa efektus
             if (parbauditBeigas()) return;
-
             ArrayList<Integer> pieejamas = new ArrayList<>();
-
-            // Atlasa tikai darbības, kurām pietiek resursu
-            for (int i = 0; i < 3; i++) {
-                if (varIzmantot(pok2, i)) {
+            for (int i = 0; i < 3; i++)  // Atlasa tikai darbības, kurām pietiek resursu
+                if (varIzmantot(pok2, i)) 
                     pieejamas.add(i);
-                }
-            }
-
+               
             // Papildu drošības pārbaude
             if (!pieejamas.isEmpty()) {
-                int darbiba = pieejamas.get(
-                    random.nextInt(pieejamas.size())
-                );
-
+                int darbiba = pieejamas.get(random.nextInt(pieejamas.size()));
                 izpilditDarbibu(pok2, pok1, darbiba, 0);
             }
         }
 
-        // Atjauno HP un enerģijas joslas
-        atjaunotJoslas();
-
-        // Ja cīņa nav beigusies, sākas trenera gājiens
-        if (!parbauditBeigas()) {
+        atjaunotJoslas(); // Atjauno HP un enerģijas joslas
+        if (!parbauditBeigas()) { // Ja cīņa nav beigusies, sākas trenera gājiens
             datoraKarta = false;
             mainitPogas(true);
         }
     }
+    
     // STATUSA EFEKTU APSTRĀDE - atgriež true, ja pokemons drīkst veikt gājienu
     private boolean apstradatStatusu(Pokemons p, int indekss) {
 
@@ -324,7 +305,6 @@ public class TrenincinuPanelis extends JDialog {
                     }
                     break;
                 case 2: // PĀRSLODZES UZBRUKUMS
-
                     // Pārslodzes līmenis palielina bojājumus
                     bojajums = p.getZibensSpeks() + p.getParslodzesLimenis(); // palielina bojājumus
                     p.setElektribasLadins(p.getElektribasLadins() - 30); // -30 elektriskais lādiņš
@@ -411,7 +391,7 @@ public class TrenincinuPanelis extends JDialog {
 
             if (merkis instanceof UdensPokemons) {
                 UdensPokemons p = (UdensPokemons) merkis;
-                int iespeja = Math.min(75, p.getIegremdesanasLimenis()); //iegremdēšanās līmenis nosaka izveirīšanās iespēju, max - 75%
+                int iespeja = Math.min(75, p.getIegremdesanasLimenis()); //iegremdēšanās līmenis nosaka izvairīšanās iespēju, max - 75%
                 if (random.nextInt(100) < iespeja) { // nejauša izdevusies izvairīšanās
                     zurnals.append(merkis.getNos() + " izvairījās no uzbrukuma!\n");
                     return; // ja izdodas, netiek nodarīti bojājumi
@@ -464,7 +444,6 @@ public class TrenincinuPanelis extends JDialog {
 
     // CĪŅAS BEIGU PĀRBAUDE
     private boolean parbauditBeigas() {
-
         boolean zaudeja1 = pok1.getHP() <= 0;
         boolean zaudeja2 = pok2.getHP() <= 0;
 
@@ -491,7 +470,6 @@ public class TrenincinuPanelis extends JDialog {
         mainitPogas(false);
         zurnals.append("\n===== CĪŅA BEIGUSIES =====\n"); // cīņas rezultāts teksta laukā
         zurnals.append(rezultats + "\n");
-        // KAUT KĀDS GIF
-        JOptionPane.showMessageDialog(this, rezultats, "Pokemonu akadēmjia - rezultāts", JOptionPane.INFORMATION_MESSAGE);
+        JOptionPane.showMessageDialog(this, rezultats, "Pokemonu akadēmjia - rezultāts", JOptionPane.INFORMATION_MESSAGE, PokemonuAkademija.hp);
     }
 }

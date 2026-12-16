@@ -11,7 +11,6 @@ public class Treneris implements Serializable  {
 	private int id;
 	private ArrayList<Pokemons> pokemoni = new ArrayList<Pokemons>();
 
-	
 	public Treneris() {}
 	
 	//Get metodes
@@ -35,5 +34,4 @@ public class Treneris implements Serializable  {
 	    else
 	        this.pokemoni = pokemoni;
 	}
-	
 }
